@@ -336,6 +336,7 @@ let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEF)}catch(
 const backendSettings=window.SUKARISE_SUPABASE||{};
 let backendClient=null,adminAllowed=false,hasRemoteContent=false;
 const backendConfigured=()=>Boolean(backendSettings.url&&backendSettings.publishableKey);
+const isSecureOrigin=()=>location.protocol==='https:'||location.hostname==='localhost';
 const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){console.warn('Could not cache site content locally',e)}};
 async function save(){
 if(!backendClient||!adminAllowed)throw new Error('Сначала войдите в разрешённый аккаунт GitHub');
@@ -439,6 +440,10 @@ if(!backendConfigured()){
 setGate('Админка ещё не подключена. Сначала настрой Supabase по инструкции ADMIN_SETUP.md.');
 login.hidden=true;logout.hidden=true;panel.hidden=true;return
 }
+if(!isSecureOrigin()){
+setGate('Вход временно отключён: сначала дождись сертификата HTTPS для домена сайта.',true);
+login.hidden=true;logout.hidden=true;panel.hidden=true;return
+}
 if(connectionError){setGate('Не удалось подключиться к Supabase: '+connectionError.message,true);login.hidden=true;logout.hidden=!activeSession;panel.hidden=true;return}
 if(!backendClient){setGate('Подключаем защищённую базу…');login.hidden=true;logout.hidden=true;panel.hidden=true;return}
 if(!activeSession){
@@ -477,6 +482,7 @@ $$('[data-x]',am).forEach(el=>el.addEventListener('click',()=>{am.classList.remo
 $('#oa').addEventListener('click',e=>{e.preventDefault();$('#lk').classList.remove('op');$('#bu').classList.remove('op');
 am.classList.add('op');document.body.style.overflow='hidden';refreshAdminGate()});
 $('#gh-login').addEventListener('click',async()=>{
+if(!isSecureOrigin()){setGate('Вход отключён до настройки HTTPS для домена сайта.',true);return}
 if(!backendClient){toast('Защищённая база ещё подключается. Попробуй через секунду.',1);return}
 try{const{error}=await backendClient.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.href.split('#')[0]}});
 if(error)throw error}catch(error){setGate('Не удалось начать вход через GitHub: '+error.message,true)}
@@ -557,6 +563,7 @@ try{
 const{createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
 backendClient=createClient(backendSettings.url,backendSettings.publishableKey);
 await loadRemoteContent();
+if(!isSecureOrigin())return;
 const{data,error}=await backendClient.auth.getSession();
 if(error)throw error;
 activeSession=data.session;

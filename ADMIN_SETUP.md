@@ -15,11 +15,11 @@
 
 После создания скопируй Client ID и создай Client secret. Внеси оба значения только в Authentication → Providers → GitHub в панели Supabase. Не присылай Client secret в чат и не записывай его в файлы сайта.
 
-В Authentication → URL Configuration добавь адрес сайта в Redirect URLs:
+В Authentication → URL Configuration укажи адрес сайта в Site URL и Redirect URLs:
 
-`https://casanka.github.io/sukarisecringe-site/`
+`https://sukarisecringe.lol/`
 
-Для первого входа используй этот адрес GitHub Pages, а не собственный домен: сертификат HTTPS домена пока нужно отдельно проверить.
+GitHub Pages перенаправляет адрес `casanka.github.io` на собственный домен. Вход разрешён только по HTTPS; пока в браузере адрес сайта начинается с `http://`, не нажимай вход в админку. Сначала в GitHub → Settings → Pages дождись выпуска сертификата и включи Enforce HTTPS.
 
 ## 3. Создать таблицы и правила доступа
 
