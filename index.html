@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--v:#a855f7;--hot:#c026ff;--lav:#c4b5fd;--dim:#b8aed6;--gb:rgba(196,181,253,.16);--gl:0 0 24px rgba(168,85,247,.35);--e:cubic-bezier(.22,1,.36,1)}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,sans-serif;background:#0d0618;color:#f5f2ff;overflow-x:hidden;line-height:1.6}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .w{width:min(1180px,calc(100% - 36px));margin-inline:auto}
@@ -55,7 +55,7 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{fon
 .lg b{color:var(--lav)}
 .lk{display:flex;gap:6px}
 .lk a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid transparent;border-radius:14px;font-size:14px;font-weight:700;color:var(--dim);transition:color .3s var(--e),background .3s var(--e),border-color .3s var(--e),box-shadow .3s var(--e),transform .3s var(--e)}
-.lk .nav-admin{border-color:rgba(196,181,253,.25);color:var(--lav)}
+.lk .nav-admin{display:none;border-color:rgba(196,181,253,.25);color:var(--lav)}
 .lk a:hover,.lk a:focus-visible{color:#fff;background:linear-gradient(135deg,rgba(168,85,247,.28),rgba(192,38,255,.14));border-color:rgba(196,181,253,.28);box-shadow:0 6px 20px rgba(168,85,247,.2);transform:translateY(-2px)}
 .lk a:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
 .lk a:active{color:#fff;background:rgba(168,85,247,.25);transform:translateY(0) scale(.97)}
@@ -196,6 +196,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .fk{display:flex;align-items:center;gap:9px;margin-bottom:14px;font-size:13.5px;font-weight:600;color:var(--lav)}
 .fk input{width:18px;height:18px;accent-color:var(--v)}
 .no{font-size:12px;color:var(--dim);background:rgba(168,85,247,.08);border:1px solid rgba(196,181,253,.2);border-radius:12px;padding:10px 13px;margin-bottom:16px}
+.no.er{border-color:rgba(248,113,113,.5);color:#fecaca}
 .ef{padding:24px clamp(16px,4vw,30px) 28px}
 .ef h3{font-family:Unbounded;font-size:18px;font-weight:800;margin-bottom:16px}
 .ea{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
@@ -244,7 +245,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <header class="nav" id="nav"><div class="ni w">
 <a href="#hero" class="lg" data-s><span class="mk">✦</span>КРИНЖ<b>SUKARISE</b></a>
 <nav class="lk" id="lk">
-<a href="#news" data-s>Новости</a><a href="#team" data-s>Команда</a><a href="#vacancies" data-s>Вакансии</a><a href="#platforms" data-s>Площадки</a><a href="#contacts" data-s>Контакты</a>
+<a href="#news" data-s>Новости</a><a href="#team" data-s>Команда</a><a href="#vacancies" data-s>Вакансии</a><a href="#platforms" data-s>Площадки</a><a href="#contacts" data-s>Контакты</a><a href="#" id="oa" class="nav-admin">Админ</a>
 </nav>
 <button class="bu" id="bu" aria-label="Меню"><span></span><span></span><span></span></button>
 </div></header>
@@ -280,7 +281,25 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <button class="mx" data-x>✕</button><div class="mm"><img id="mi" src="" alt=""></div>
 <div class="mbd"><div class="me"><span class="ch" id="mtg"></span><time id="mdt"></time></div><h3 id="mt"></h3><div class="mtx" id="mtx"></div></div>
 </article></div>
+<div class="md" id="am"><div class="mb" data-x></div><div class="mc g" style="width:min(540px,100%)">
+<button class="mx" data-x>✕</button><div class="ef" style="margin-top:-52px;padding-top:56px">
+<h3>✦ Панель управления</h3>
+<div class="no" id="admin-gate" role="status" aria-live="polite">Проверяем настройки доступа…</div>
+<button class="btn bp" id="gh-login" type="button" hidden style="width:100%;justify-content:center;margin-bottom:12px"><span>Войти через GitHub</span></button>
+<button class="btn b2" id="gh-logout" type="button" hidden style="width:100%;justify-content:center;margin-bottom:12px"><span>Выйти из аккаунта</span></button>
+<div id="admin-panel" hidden>
+<div class="ats"><button class="at on" data-t="posts">Публикации</button><button class="at" data-t="team">Команда</button><button class="at" data-t="vacs">Вакансии</button><button class="at" data-t="plats">Площадки</button><button class="at" data-t="contacts">Контакты</button></div>
+<div id="al"></div>
+<button class="btn b2" id="ars" style="width:100%;justify-content:center;margin-top:8px"><span>Сбросить к начальным данным</span></button>
+</div>
+</div></div></div>
+<div class="md" id="em" style="z-index:160"><div class="mb" data-x></div><div class="mc g" style="width:min(500px,100%)">
+<button class="mx" data-x>✕</button><form class="ef" id="efm" style="margin-top:-52px;padding-top:56px">
+<h3 id="et">Редактор</h3><div id="efd"></div>
+<div class="ea"><button type="button" class="btn b2" data-x><span>Отмена</span></button><button type="submit" class="btn bp"><span>Сохранить</span></button></div>
+</form></div></div>
 <div class="tw" id="tw"></div>
+<script src="supabase-config.js"></script>
 <script>
 const IMG={};
 ['h','d','r'].forEach((k,i)=>{const t=['PURPLE ERA НАЧАЛАСЬ','ДАЙДЖЕСТ НЕДЕЛИ','НАБОР В КОМАНДУ'][i];
@@ -314,10 +333,20 @@ contacts:[
 {id:2,name:'NEONOVA',role:'Редакция — публикации',url:'https://t.me/sukarise',label:'@neonova'},
 {id:3,name:'VOIDWALKER',role:'Комьюнити — предложения',url:'https://t.me/sukarise',label:'@voidwalker'}]};
 let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEF)}catch(e){DB=structuredClone(DEF)}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('Память заполнена — фото слишком большое',1)}};
+const backendSettings=window.SUKARISE_SUPABASE||{};
+let backendClient=null,adminAllowed=false,hasRemoteContent=false;
+const backendConfigured=()=>Boolean(backendSettings.url&&backendSettings.publishableKey);
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){console.warn('Could not cache site content locally',e)}};
+async function save(){
+if(!backendClient||!adminAllowed)throw new Error('Сначала войдите в разрешённый аккаунт GitHub');
+const{error}=await backendClient.from('site_content').upsert({id:1,payload:DB},{onConflict:'id'});
+if(error)throw error;
+hasRemoteContent=true;
+saveLocal()
+}
 const platsBeforeCleanup=DB.plats.length;
 DB.plats=DB.plats.filter(p=>!['youtube','vk','discord'].includes(String(p.name).trim().toLowerCase()));
-if(DB.plats.length!==platsBeforeCleanup)save();
+if(DB.plats.length!==platsBeforeCleanup)saveLocal();
 const nid=a=>a.length?Math.max(...a.map(x=>x.id))+1:1;
 (function(){const c=$('#pt'),x=c.getContext('2d');let W,H,d=[],run=1,last=0;const D=Math.min(devicePixelRatio||1,1.5);
 function rs(){W=c.clientWidth=innerWidth;H=c.clientHeight=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
@@ -389,11 +418,73 @@ $$('[data-x]',pm).forEach(el=>el.addEventListener('click',()=>{pm.classList.remo
 const am=$('#am'),em=$('#em');if(am&&em){let tab='posts',cb=null;
 function openEdit(t,h,f,a){$('#et').textContent=t;$('#efd').innerHTML=h;cb=f;em.classList.add('op');document.body.style.overflow='hidden';a&&a()}
 function closeEdit(){em.classList.remove('op');cb=null;if(!am.classList.contains('op'))document.body.style.overflow=''}
+let activeSession=null,connectionError=null;
+function setGate(message,error){$('#admin-gate').textContent=message;$('#admin-gate').classList.toggle('er',Boolean(error))}
+function isValidContent(value){return value&&['posts','team','vacs','plats','contacts'].every(key=>Array.isArray(value[key]))}
+async function loadRemoteContent(){
+const{data,error}=await backendClient.from('site_content').select('payload').eq('id',1).maybeSingle();
+if(error)throw error;
+if(!data){hasRemoteContent=false;return}
+if(!isValidContent(data.payload))throw new Error('В базе сайта повреждены данные. Обратись за помощью до изменения записей.');
+DB=data.payload;
+DB.plats=DB.plats.filter(p=>!['youtube','vk','discord'].includes(String(p.name).trim().toLowerCase()));
+hasRemoteContent=true;
+saveLocal();
+renderAll()
+}
+async function refreshAdminGate(){
+adminAllowed=false;
+const login=$('#gh-login'),logout=$('#gh-logout'),panel=$('#admin-panel');
+if(!backendConfigured()){
+setGate('Админка ещё не подключена. Сначала настрой Supabase по инструкции ADMIN_SETUP.md.');
+login.hidden=true;logout.hidden=true;panel.hidden=true;return
+}
+if(connectionError){setGate('Не удалось подключиться к Supabase: '+connectionError.message,true);login.hidden=true;logout.hidden=!activeSession;panel.hidden=true;return}
+if(!backendClient){setGate('Подключаем защищённую базу…');login.hidden=true;logout.hidden=true;panel.hidden=true;return}
+if(!activeSession){
+setGate('Войди через GitHub-аккаунт владельца сайта.');
+login.hidden=false;logout.hidden=true;panel.hidden=true;return
+}
+login.hidden=true;logout.hidden=false;panel.hidden=true;
+if(!backendSettings.ownerUserId){
+setGate('Вход выполнен. Скопируй UUID своего GitHub-аккаунта в supabase-config.js, затем добавь его в таблицу site_admins. UUID: '+activeSession.user.id);
+return
+}
+if(activeSession.user.id!==backendSettings.ownerUserId){
+setGate('У этого аккаунта нет доступа к панели. Войди в GitHub-аккаунт владельца.',true);
+return
+}
+try{
+const{data,error}=await backendClient.rpc('is_site_admin');
+if(error)throw error;
+if(data!==true){setGate('Аккаунт ещё не разрешён в базе. Добавь его UUID в таблицу site_admins по инструкции.',true);return}
+adminAllowed=true;
+setGate('Вход выполнен. Изменения сохраняются на сайте.');
+panel.hidden=false;
+if(!hasRemoteContent){await loadRemoteContent();if(!hasRemoteContent)await save()}
+renderAll();rAdm()
+}catch(error){
+adminAllowed=false;panel.hidden=true;
+setGate('Не удалось проверить доступ или сохранить данные: '+error.message,true)
+}
+}
 $$('[data-x]',em).forEach(el=>el.addEventListener('click',closeEdit));
-$('#efm').addEventListener('submit',e=>{e.preventDefault();if(cb){try{cb();closeEdit();renderAll();rAdm()}catch(err){toast(err.message,1)}}});
+$('#efm').addEventListener('submit',async e=>{e.preventDefault();if(!cb)return;
+const previous=structuredClone(DB);
+try{cb();await save();closeEdit();renderAll();rAdm();toast('Сохранено ✦ Уже на сайте')}
+catch(err){DB=previous;renderAll();rAdm();toast('Не удалось сохранить: '+err.message,1)}});
 $$('[data-x]',am).forEach(el=>el.addEventListener('click',()=>{am.classList.remove('op');document.body.style.overflow=''}));
 $('#oa').addEventListener('click',e=>{e.preventDefault();$('#lk').classList.remove('op');$('#bu').classList.remove('op');
-am.classList.add('op');document.body.style.overflow='hidden';rAdm()});
+am.classList.add('op');document.body.style.overflow='hidden';refreshAdminGate()});
+$('#gh-login').addEventListener('click',async()=>{
+if(!backendClient){toast('Защищённая база ещё подключается. Попробуй через секунду.',1);return}
+try{const{error}=await backendClient.auth.signInWithOAuth({provider:'github',options:{redirectTo:window.location.href.split('#')[0]}});
+if(error)throw error}catch(error){setGate('Не удалось начать вход через GitHub: '+error.message,true)}
+});
+$('#gh-logout').addEventListener('click',async()=>{
+try{const{error}=await backendClient.auth.signOut();if(error)throw error;activeSession=null;adminAllowed=false;refreshAdminGate()}
+catch(error){setGate('Не удалось выйти: '+error.message,true)}
+});
 $$('.at').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;$$('.at').forEach(x=>x.classList.toggle('on',x===b));rAdm()}));
 function uz(id,u,l){return `<label class="uz"><img class="up" id="${id}P" src="${esc(u||IMG.h)}" alt="">
 <span class="ut"><b>${l}</b>Выбрать фото с телефона</span><input type="file" id="${id}F" accept="image/*"></label><input type="hidden" id="${id}U" value="${esc(u||'')}">`}
@@ -411,24 +502,24 @@ ed:p=>openEdit(p?'Редактировать':'Новая публикация',
 <label class="fk"><input type="checkbox" id="qF" ${p?.ft?'checked':''}> Главная на сайте</label>`,
 ()=>{const v={title:$('#qT').value.trim(),ex:$('#qE').value,body:$('#qB').value,img:$('#qIU').value||IMG.h,tag:$('#qG').value||'Новость',ft:$('#qF').checked?1:0};
 if(!v.title)throw new Error('Заголовок обязателен');if(v.ft)DB.posts.forEach(x=>x.ft=0);
-if(p)Object.assign(p,v);else DB.posts.push({id:nid(DB.posts),date:new Date().toISOString().slice(0,10),...v});save();toast('Сохранено ✦ Уже на сайте')},()=>bu('qI')),
-dl:x=>{DB.posts=DB.posts.filter(y=>y.id!==x.id);save()}},
+if(p)Object.assign(p,v);else DB.posts.push({id:nid(DB.posts),date:new Date().toISOString().slice(0,10),...v})},()=>bu('qI')),
+dl:x=>{DB.posts=DB.posts.filter(y=>y.id!==x.id)}},
 team:{add:'+ Участник',ls:()=>rows(DB.team,x=>x.role),
 ed:m=>openEdit(m?'Редактировать':'Новый участник',`<label class="fl"><span>Имя *</span><input id="qN" required value="${esc(m?.name||'')}"></label>
 <label class="fl"><span>Должность</span><input id="qR" value="${esc(m?.role||'')}"></label>
 <label class="fl"><span>Описание</span><textarea id="qBio" style="min-height:60px">${esc(m?.bio||'')}</textarea></label>${uz('qA',m?.av,'Аватар')}
 <label class="fl"><span>Ссылка</span><input id="qL" type="url" value="${esc(m?.link||'')}"></label>`,
 ()=>{const v={name:$('#qN').value.trim(),role:$('#qR').value,bio:$('#qBio').value,av:$('#qAU').value||IMG.a1,link:$('#qL').value};
-if(!v.name)throw new Error('Имя обязательно');if(m)Object.assign(m,v);else DB.team.push({id:nid(DB.team),...v});save();toast('Сохранено ✦')},()=>bu('qA')),
-dl:x=>{DB.team=DB.team.filter(y=>y.id!==x.id);save()}},
+if(!v.name)throw new Error('Имя обязательно');if(m)Object.assign(m,v);else DB.team.push({id:nid(DB.team),...v})},()=>bu('qA')),
+dl:x=>{DB.team=DB.team.filter(y=>y.id!==x.id)}},
 vacs:{add:'+ Вакансия',ls:()=>rows(DB.vacs,x=>x.req||x.desc),
 ed:v=>openEdit(v?'Редактировать':'Новая вакансия',`<label class="fl"><span>Позиция *</span><input id="qT" required value="${esc(v?.title||'')}"></label>
 <label class="fl"><span>Описание</span><textarea id="qD" style="min-height:60px">${esc(v?.desc||'')}</textarea></label>
 <label class="fl"><span>Требования</span><input id="qQ" value="${esc(v?.req||'')}"></label>
 <label class="fl"><span>Ссылка заявки</span><input id="qL" type="url" value="${esc(v?.link||'')}"></label>`,
 ()=>{const o={title:$('#qT').value.trim(),desc:$('#qD').value,req:$('#qQ').value,link:$('#qL').value};
-if(!o.title)throw new Error('Название обязательно');if(v)Object.assign(v,o);else DB.vacs.push({id:nid(DB.vacs),...o});save();toast('Сохранено ✦')}),
-dl:x=>{DB.vacs=DB.vacs.filter(y=>y.id!==x.id);save()}},
+if(!o.title)throw new Error('Название обязательно');if(v)Object.assign(v,o);else DB.vacs.push({id:nid(DB.vacs),...o})}),
+dl:x=>{DB.vacs=DB.vacs.filter(y=>y.id!==x.id)}},
 plats:{add:'+ Площадка',ls:()=>rows(DB.plats,x=>x.url),
 ed:p=>openEdit(p?'Редактировать':'Новая площадка',`<label class="fl"><span>Название *</span><input id="qN" required value="${esc(p?.name||'')}"></label>
 <label class="fl"><span>Описание</span><input id="qD" value="${esc(p?.desc||'')}"></label>
@@ -436,23 +527,44 @@ ed:p=>openEdit(p?'Редактировать':'Новая площадка',`<la
 <label class="fl"><span>Иконка</span><select id="qIc">${['tg','ch','yt','tt','ds','vk','lk'].map(i=>`<option ${p?.icon===i?'selected':''}>${i}</option>`).join('')}</select></label>
 <label class="fl"><span>Цвет</span><input id="qC" type="color" value="${esc(p?.ac||'#a855f7')}" style="height:46px;padding:5px"></label>`,
 ()=>{const o={name:$('#qN').value.trim(),desc:$('#qD').value,url:$('#qU').value,icon:$('#qIc').value,ac:$('#qC').value};
-if(!o.name||!o.url)throw new Error('Название и ссылка обязательны');if(p)Object.assign(p,o);else DB.plats.push({id:nid(DB.plats),...o});save();toast('Сохранено ✦')}),
-dl:x=>{DB.plats=DB.plats.filter(y=>y.id!==x.id);save()}},
+if(!o.name||!o.url)throw new Error('Название и ссылка обязательны');if(p)Object.assign(p,o);else DB.plats.push({id:nid(DB.plats),...o})}),
+dl:x=>{DB.plats=DB.plats.filter(y=>y.id!==x.id)}},
 contacts:{add:'+ Контакт',ls:()=>rows(DB.contacts,x=>x.role),
 ed:c=>openEdit(c?'Редактировать':'Новый контакт',`<label class="fl"><span>Имя *</span><input id="qN" required value="${esc(c?.name||'')}"></label>
 <label class="fl"><span>Роль</span><input id="qR" value="${esc(c?.role||'')}"></label>
 <label class="fl"><span>Ссылка *</span><input id="qU" type="url" required value="${esc(c?.url||'')}"></label>
 <label class="fl"><span>Подпись (@ник)</span><input id="qLb" value="${esc(c?.label||'')}"></label>`,
 ()=>{const o={name:$('#qN').value.trim(),role:$('#qR').value,url:$('#qU').value,label:$('#qLb').value};
-if(!o.name||!o.url)throw new Error('Имя и ссылка обязательны');if(c)Object.assign(c,o);else DB.contacts.push({id:nid(DB.contacts),...o});save();toast('Сохранено ✦')}),
-dl:x=>{DB.contacts=DB.contacts.filter(y=>y.id!==x.id);save()}}};
+if(!o.name||!o.url)throw new Error('Имя и ссылка обязательны');if(c)Object.assign(c,o);else DB.contacts.push({id:nid(DB.contacts),...o})}),
+dl:x=>{DB.contacts=DB.contacts.filter(y=>y.id!==x.id)}}};
 const K=C[tab],arr=DB[tab];
 box.innerHTML=`<button class="btn bp" id="aa" style="width:100%;justify-content:center;margin-bottom:12px"><span>${K.add}</span></button>`+K.ls();
 $('#aa').addEventListener('click',()=>K.ed(null));
 $$('[data-e]',box).forEach(b=>b.addEventListener('click',()=>K.ed(arr.find(x=>x.id==b.dataset.e))));
-$$('[data-d]',box).forEach(b=>b.addEventListener('click',()=>{const x=arr.find(y=>y.id==b.dataset.d);
-if(confirm('Удалить «'+(x.title||x.name)+'»?')){K.dl(x);renderAll();rAdm();toast('Удалено')}}))}
-$('#ars').addEventListener('click',()=>{if(confirm('Сбросить все данные к начальным?')){DB=structuredClone(DEF);save();renderAll();rAdm();toast('Сброшено')}});
+$$('[data-d]',box).forEach(b=>b.addEventListener('click',async()=>{const x=arr.find(y=>y.id==b.dataset.d);
+if(!x||!confirm('Удалить «'+(x.title||x.name)+'»?'))return;
+const previous=structuredClone(DB);
+try{K.dl(x);await save();renderAll();rAdm();toast('Удалено')}
+catch(error){DB=previous;renderAll();rAdm();toast('Не удалось удалить: '+error.message,1)}}))}
+$('#ars').addEventListener('click',async()=>{if(!confirm('Сбросить все данные к начальным?'))return;
+const previous=structuredClone(DB);
+try{DB=structuredClone(DEF);await save();renderAll();rAdm();toast('Данные сброшены')}
+catch(error){DB=previous;renderAll();rAdm();toast('Не удалось сбросить данные: '+error.message,1)}});
+async function initializeBackend(){
+if(!backendConfigured())return;
+$('#oa').style.display='inline-flex';
+try{
+const{createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+backendClient=createClient(backendSettings.url,backendSettings.publishableKey);
+await loadRemoteContent();
+const{data,error}=await backendClient.auth.getSession();
+if(error)throw error;
+activeSession=data.session;
+backendClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>{activeSession=session;refreshAdminGate()},0)});
+await refreshAdminGate()
+}catch(error){connectionError=error;console.error('Supabase initialization failed',error);setGate('Ошибка подключения к Supabase: '+error.message,true);toast('Не удалось загрузить опубликованные данные. Сейчас показана сохранённая версия сайта.',1)}
+}
+initializeBackend();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){pm.classList.remove('op');document.body.style.overflow=''}});
 renderAll();
