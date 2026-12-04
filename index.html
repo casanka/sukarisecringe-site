@@ -218,6 +218,8 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 @media(max-width:860px){.bu{display:block}
 .ni{-webkit-backdrop-filter:none;backdrop-filter:none}
 .nav.hd{transform:none}
+.rv,.rt{opacity:1;transform:none;filter:none;transition:none}
+.bp{animation:none}
 .lk{position:fixed;inset:0;z-index:101;flex-direction:column;justify-content:center;gap:8px;background:rgba(13,6,24,.93);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:.4s var(--e)}
 .lk.op{opacity:1;visibility:visible}
 .lk a{font-family:Unbounded;font-size:19px;padding:13px 28px;opacity:0;transition:opacity .2s ease,color .3s var(--e),background .3s var(--e),border-color .3s var(--e),box-shadow .3s var(--e)}
@@ -237,8 +239,8 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .ea{flex-direction:column-reverse}}
 @media(max-width:380px){.tgr{grid-template-columns:1fr}.t1{font-size:44px}.t2{font-size:36px}.bd{font-size:10.5px;padding:8px 13px}}
 @media(hover:none){.nc.ta,.tc.ta,.vc.ta,.pc.ta,.sc2.ta{transform:none}
-.nc.ta .nm img,.pc.ta .pi{transform:none}
-.ci:active,.lk a:hover,.lk a:focus-visible,.lk a:active{transform:none}}
+.nc.ta .nm img,.pc.ta .pi,.pc.ta::after{transform:none}
+.tc:focus-within,.ci:active,.ci:focus-visible,.btn:active,.lk a:hover,.lk a:focus-visible,.lk a:active{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bgg,.o,.mt,.hf,.mk,.t2,.bp,.snow::before,.snow::after,.snowflakes span,.ni::before{animation:none!important}.rv,.rt{transition-duration:.01s}.lk a{transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -376,12 +378,6 @@ const co=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)c
 const el=e.target,t=+el.dataset.c,t0=performance.now();
 (function s(n){const p=Math.min((n-t0)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})(t0)}},{threshold:.5});
 $$('[data-c]').forEach(el=>co.observe(el));
-const isT=matchMedia('(hover:none)').matches;
-function tc(r=document){if(!isT)return;
-const ob=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('ta',e.isIntersecting)),{rootMargin:'-38% 0px -38% 0px'});
-$$('.nc,.tc,.vc,.pc,.sc2',r).forEach(el=>ob.observe(el));
-$$('.nc,.tc,.pc',r).forEach(el=>el.addEventListener('touchstart',()=>el.classList.add('ta'),{passive:true}))}
-if(isT)setInterval(()=>$$('.bp').forEach(b=>{b.classList.add('sh');setTimeout(()=>b.classList.remove('sh'),800)}),5000);
 const IC={tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6L18.9 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.6L18.2 7c.4-.3-.1-.5-.6-.2L7.3 13.3l-4.5-1.4c-1-.3-1-1 .2-1.4l17.5-6.8c.8-.3 1.6.2 1.4 1z"/></svg>',
 ch:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.4 5.1 3.7 6.7L5 22l4.3-2.1c.9.2 1.8.3 2.7.3 5.5 0 10-3.9 10-8.5S17.5 3 12 3zm-4 9.7a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm4 0a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z"/></svg>',
 yt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.4 4 12 4 12 4s-4.4 0-7.7.2c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.4.8 11.3v1.7c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.9.2 7.6.2 7.6.2s4.4 0 7.7-.2c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8v-1.7c0-1.9-.2-3.8-.2-3.8zM9.8 15.3V8.7l6.2 3.3-6.2 3.3z"/></svg>',
@@ -398,19 +394,19 @@ const card=(p,f)=>`<article class="nc g rv ${f?'ft':''}" data-p="${p.id}" tabind
 <div class="nm"><img src="${esc(p.img||IMG.h)}" alt="" loading="lazy"></div>
 <div class="nb"><div class="me"><span class="ch ${f?'ht':''}">${esc(p.tag)}</span><time>${fd(p.date)}</time></div>
 <h3 class="nt">${esc(p.title)}</h3><p class="ne">${esc(p.ex)}</p><span class="mo">Читать полностью ${AR}</span></div></article>`;
-g.innerHTML=card(ps[0],1)+ps.slice(1,3).map(p=>card(p,0)).join('');obs(g);tc(g);
+g.innerHTML=card(ps[0],1)+ps.slice(1,3).map(p=>card(p,0)).join('');obs(g);
 $$('.nc',g).forEach(el=>{const o=()=>openPost(+el.dataset.p);el.addEventListener('click',o);el.addEventListener('keydown',e=>{if(e.key==='Enter')o()})})}
 function rTeam(){$('#tgr').innerHTML=DB.team.map(m=>`<div class="tc g rv">
 <div class="av"><img src="${esc(m.av||IMG.a1)}" alt="" loading="lazy"></div>
 <div class="tn">${esc(m.name)}</div><div class="tr">${esc(m.role)}</div><p class="tb">${esc(m.bio)}</p>
-${m.link?`<a class="tl" href="${esc(m.link)}" target="_blank" rel="noopener">Связаться ↗</a>`:''}</div>`).join('');obs($('#tgr'));tc($('#tgr'))}
+${m.link?`<a class="tl" href="${esc(m.link)}" target="_blank" rel="noopener">Связаться ↗</a>`:''}</div>`).join('');obs($('#tgr'))}
 function rVacs(){const l=$('#vl');
 l.innerHTML=DB.vacs.length?DB.vacs.map(v=>`<div class="vc g rv">
 <div><div class="vt">${esc(v.title)} <span class="vo">● ОТКРЫТ</span></div><p class="vd">${esc(v.desc)}</p>
 ${v.req?`<p class="vr"><b>Требования:</b> ${esc(v.req)}</p>`:''}</div>
-<a class="btn bp" href="${esc(v.link||'#contacts')}" ${v.link?'target="_blank" rel="noopener"':''}><span>Подать заявку</span>${AR}</a></div>`).join(''):'<div class="em2 g rv">Активных наборов нет ✦</div>';obs(l);tc(l)}
+<a class="btn bp" href="${esc(v.link||'#contacts')}" ${v.link?'target="_blank" rel="noopener"':''}><span>Подать заявку</span>${AR}</a></div>`).join(''):'<div class="em2 g rv">Активных наборов нет ✦</div>';obs(l)}
 function rPlats(){$('#pg').innerHTML=DB.plats.map(p=>`<a class="pc g rv" style="--ac:${esc(p.ac)}" href="${esc(p.url)}" target="_blank" rel="noopener">
-<span class="pi">${IC[p.icon]||IC.lk}</span><span><span class="pn">${esc(p.name)}</span><span class="pd">${esc(p.desc)}</span></span><span class="pa">${AO}</span></a>`).join('');obs($('#pg'));tc($('#pg'))}
+<span class="pi">${IC[p.icon]||IC.lk}</span><span><span class="pn">${esc(p.name)}</span><span class="pd">${esc(p.desc)}</span></span><span class="pa">${AO}</span></a>`).join('');obs($('#pg'))}
 function rCont(){$('#cl').innerHTML=DB.contacts.map(c=>`<a class="ci" href="${esc(c.url)}" target="_blank" rel="noopener">
 <span class="ca">${esc((c.name||'?')[0])}</span><span><span class="cn">${esc(c.name)}</span><span class="cr">${esc(c.role)}</span></span>
 <span class="cb">${esc(c.label||'Написать')}</span></a>`).join('')}
