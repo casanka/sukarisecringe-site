@@ -14,11 +14,11 @@ img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{fon
 .w{width:min(1180px,calc(100% - 36px));margin-inline:auto}
 .g{background:linear-gradient(135deg,rgba(196,181,253,.1),rgba(168,85,247,.04) 45%,rgba(30,15,53,.35));-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--gb);border-radius:22px;box-shadow:0 8px 32px rgba(5,2,12,.45),inset 0 1px 0 rgba(233,213,255,.12)}
 .bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
-.bgg{position:absolute;inset:-20%;background:radial-gradient(ellipse 60% 45% at 20% 10%,rgba(88,28,135,.55),transparent 60%),radial-gradient(ellipse 50% 40% at 85% 25%,rgba(168,85,247,.22),transparent 60%),radial-gradient(ellipse 70% 55% at 50% 100%,rgba(42,18,69,.8),transparent 65%),linear-gradient(160deg,#0d0618,#150a26 45%,#120722);animation:bgs 22s ease-in-out infinite alternate}
-@keyframes bgs{to{transform:translate(-2%,2%) scale(1.06);filter:hue-rotate(-14deg)}}
-.o{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5}
-.o1{width:44vw;height:44vw;min-width:300px;min-height:300px;top:-12%;left:-10%;background:radial-gradient(circle,rgba(168,85,247,.5),transparent 70%);animation:f1 26s ease-in-out infinite alternate}
-.o2{width:36vw;height:36vw;min-width:250px;min-height:250px;top:30%;right:-14%;background:radial-gradient(circle,rgba(192,38,255,.32),transparent 70%);animation:f2 32s ease-in-out infinite alternate}
+.bgg{position:absolute;inset:-20%;background:radial-gradient(ellipse 60% 45% at 20% 10%,rgba(88,28,135,.55),transparent 60%),radial-gradient(ellipse 50% 40% at 85% 25%,rgba(168,85,247,.22),transparent 60%),radial-gradient(ellipse 70% 55% at 50% 100%,rgba(42,18,69,.8),transparent 65%),linear-gradient(160deg,#0d0618,#150a26 45%,#120722);animation:bgs 34s ease-in-out infinite alternate}
+@keyframes bgs{to{transform:translate(-1%,1%) scale(1.03)}}
+.o{position:absolute;border-radius:50%;filter:blur(48px);opacity:.42}
+.o1{width:44vw;height:44vw;min-width:300px;min-height:300px;top:-12%;left:-10%;background:radial-gradient(circle,rgba(168,85,247,.5),transparent 70%);animation:f1 42s ease-in-out infinite alternate}
+.o2{width:36vw;height:36vw;min-width:250px;min-height:250px;top:30%;right:-14%;background:radial-gradient(circle,rgba(192,38,255,.32),transparent 70%);animation:f2 48s ease-in-out infinite alternate}
 @keyframes f1{to{transform:translate(9vw,7vh) scale(1.15)}}@keyframes f2{to{transform:translate(-7vw,-9vh) scale(.9)}}
 .gr{position:absolute;inset:0;background-image:linear-gradient(rgba(196,181,253,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000,transparent 75%)}
 #pt{position:absolute;inset:0;width:100%;height:100%}
@@ -221,7 +221,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .lk.op a{opacity:1;transform:none}
 .lk.op a:nth-child(1){transition-delay:.06s}.lk.op a:nth-child(2){transition-delay:.12s}.lk.op a:nth-child(3){transition-delay:.18s}.lk.op a:nth-child(4){transition-delay:.24s}.lk.op a:nth-child(5){transition-delay:.3s}.lk.op a:nth-child(6){transition-delay:.36s}
 .cp{grid-template-columns:1fr;gap:26px}}
-@media(max-width:640px){.se{padding:66px 0}.hero{padding:104px 0 70px}.holiday-ribbon{font-size:9px;letter-spacing:.14em;padding:7px 13px}
+@media(max-width:640px){.bgg,.o{animation:none}.se{padding:66px 0}.hero{padding:104px 0 70px}.holiday-ribbon{font-size:9px;letter-spacing:.14em;padding:7px 13px}
 .ac{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto;margin-bottom:40px}
 .btn{justify-content:center;padding:15px 22px}
 .st{grid-template-columns:repeat(2,1fr);gap:11px}.sc2{padding:16px 8px}
@@ -244,7 +244,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <header class="nav" id="nav"><div class="ni w">
 <a href="#hero" class="lg" data-s><span class="mk">✦</span>КРИНЖ<b>SUKARISE</b></a>
 <nav class="lk" id="lk">
-<a href="#news" data-s>Новости</a><a href="#team" data-s>Команда</a><a href="#vacancies" data-s>Вакансии</a><a href="#platforms" data-s>Площадки</a><a href="#contacts" data-s>Контакты</a><a href="#" id="oa" class="nav-admin">Админ</a>
+<a href="#news" data-s>Новости</a><a href="#team" data-s>Команда</a><a href="#vacancies" data-s>Вакансии</a><a href="#platforms" data-s>Площадки</a><a href="#contacts" data-s>Контакты</a>
 </nav>
 <button class="bu" id="bu" aria-label="Меню"><span></span><span></span><span></span></button>
 </div></header>
@@ -275,24 +275,11 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <div><div class="tg">05 / СВЯЗЬ</div><h2>Контакты <em>администрации</em></h2><p class="sd">Сотрудничество, вопросы, предложения — пишите напрямую руководству проекта.</p></div>
 <div class="cl" id="cl"></div></div></div></section>
 </main>
-<footer><div class="w fi"><div class="fb"><span class="mk">✦</span> КРИНЖ<b>SUKARISE</b></div><div class="fn">© 2026 · Purple Neon Futurism</div><a href="#" class="fa" onclick="document.getElementById('oa').click();return false">Панель управления →</a></div></footer>
+<footer><div class="w fi"><div class="fb"><span class="mk">✦</span> КРИНЖ<b>SUKARISE</b></div><div class="fn">© 2026 · Purple Neon Futurism</div></div></footer>
 <div class="md" id="pm"><div class="mb" data-x></div><article class="mc g">
 <button class="mx" data-x>✕</button><div class="mm"><img id="mi" src="" alt=""></div>
 <div class="mbd"><div class="me"><span class="ch" id="mtg"></span><time id="mdt"></time></div><h3 id="mt"></h3><div class="mtx" id="mtx"></div></div>
 </article></div>
-<div class="md" id="am"><div class="mb" data-x></div><div class="mc g" style="width:min(540px,100%)">
-<button class="mx" data-x>✕</button><div class="ef" style="margin-top:-52px;padding-top:56px">
-<h3>✦ Панель управления</h3>
-<div class="no">📱 Мобильный режим: изменения сохраняются в памяти этого телефона. Общая серверная версия — в полном проекте.</div>
-<div class="ats"><button class="at on" data-t="posts">Публикации</button><button class="at" data-t="team">Команда</button><button class="at" data-t="vacs">Вакансии</button><button class="at" data-t="plats">Площадки</button><button class="at" data-t="contacts">Контакты</button></div>
-<div id="al"></div>
-<button class="btn b2" id="ars" style="width:100%;justify-content:center;margin-top:8px"><span>Сбросить к начальным данным</span></button>
-</div></div></div>
-<div class="md" id="em" style="z-index:160"><div class="mb" data-x></div><div class="mc g" style="width:min(500px,100%)">
-<button class="mx" data-x>✕</button><form class="ef" id="efm" style="margin-top:-52px;padding-top:56px">
-<h3 id="et">Редактор</h3><div id="efd"></div>
-<div class="ea"><button type="button" class="btn b2" data-x><span>Отмена</span></button><button type="submit" class="btn bp"><span>Сохранить</span></button></div>
-</form></div></div>
 <div class="tw" id="tw"></div>
 <script>
 const IMG={};
@@ -332,13 +319,13 @@ const platsBeforeCleanup=DB.plats.length;
 DB.plats=DB.plats.filter(p=>!['youtube','vk','discord'].includes(String(p.name).trim().toLowerCase()));
 if(DB.plats.length!==platsBeforeCleanup)save();
 const nid=a=>a.length?Math.max(...a.map(x=>x.id))+1:1;
-(function(){const c=$('#pt'),x=c.getContext('2d');let W,H,d=[],run=1;const D=Math.min(devicePixelRatio||1,2);
+(function(){const c=$('#pt'),x=c.getContext('2d');let W,H,d=[],run=1,last=0;const D=Math.min(devicePixelRatio||1,1.5);
 function rs(){W=c.clientWidth=innerWidth;H=c.clientHeight=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);
-d=Array.from({length:Math.min(55,Math.round(W*H/25000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.6,vx:(Math.random()-.5)*.25,vy:-(Math.random()*.3+.08),a:Math.random()*.5+.15,t:Math.random()*6,h:265+Math.random()*40}))}
-function tk(){if(!run)return;x.clearRect(0,0,W,H);for(const p of d){p.x+=p.vx;p.y+=p.vy;p.t+=.02;
+d=Array.from({length:Math.min(24,Math.round(W*H/55000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.5,vx:(Math.random()-.5)*.2,vy:-(Math.random()*.2+.05),a:Math.random()*.45+.15,t:Math.random()*6,h:265+Math.random()*40}))}
+function tk(now){if(!run)return;if(now-last<33){requestAnimationFrame(tk);return}last=now;x.clearRect(0,0,W,H);for(const p of d){p.x+=p.vx;p.y+=p.vy;p.t+=.02;
 if(p.y<-10){p.y=H+10;p.x=Math.random()*W}if(p.x<-10)p.x=W+10;else if(p.x>W+10)p.x=-10;
-x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fillStyle=`hsla(${p.h},90%,75%,${p.a*(.6+.4*Math.sin(p.t))})`;x.shadowColor=`hsla(${p.h},90%,65%,.8)`;x.shadowBlur=8;x.fill()}x.shadowBlur=0;requestAnimationFrame(tk)}
-document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)requestAnimationFrame(tk)});
+x.beginPath();x.arc(p.x,p.y,p.r,0,6.28);x.fillStyle=`hsla(${p.h},90%,75%,${p.a*(.6+.4*Math.sin(p.t))})`;x.fill()}requestAnimationFrame(tk)}
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=0;requestAnimationFrame(tk)}});
 addEventListener('resize',rs,{passive:true});rs();requestAnimationFrame(tk)})();
 addEventListener('load',()=>setTimeout(()=>$('#pre').classList.add('done'),450));
 setTimeout(()=>$('#pre').classList.add('done'),2800);
@@ -399,7 +386,7 @@ $('#mi').src=p.img||IMG.h;$('#mtg').textContent=p.tag;$('#mdt').textContent=fd(p
 $('#mt').textContent=p.title;$('#mtx').textContent=p.body||p.ex;
 pm.classList.add('op');document.body.style.overflow='hidden';$('.mc',pm).scrollTop=0}
 $$('[data-x]',pm).forEach(el=>el.addEventListener('click',()=>{pm.classList.remove('op');document.body.style.overflow=''}));
-const am=$('#am'),em=$('#em');let tab='posts',cb=null;
+const am=$('#am'),em=$('#em');if(am&&em){let tab='posts',cb=null;
 function openEdit(t,h,f,a){$('#et').textContent=t;$('#efd').innerHTML=h;cb=f;em.classList.add('op');document.body.style.overflow='hidden';a&&a()}
 function closeEdit(){em.classList.remove('op');cb=null;if(!am.classList.contains('op'))document.body.style.overflow=''}
 $$('[data-x]',em).forEach(el=>el.addEventListener('click',closeEdit));
@@ -466,7 +453,8 @@ $$('[data-e]',box).forEach(b=>b.addEventListener('click',()=>K.ed(arr.find(x=>x.
 $$('[data-d]',box).forEach(b=>b.addEventListener('click',()=>{const x=arr.find(y=>y.id==b.dataset.d);
 if(confirm('Удалить «'+(x.title||x.name)+'»?')){K.dl(x);renderAll();rAdm();toast('Удалено')}}))}
 $('#ars').addEventListener('click',()=>{if(confirm('Сбросить все данные к начальным?')){DB=structuredClone(DEF);save();renderAll();rAdm();toast('Сброшено')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEdit();pm.classList.remove('op');am.classList.remove('op');document.body.style.overflow=''}});
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){pm.classList.remove('op');document.body.style.overflow=''}});
 renderAll();
 </script>
 </body>
