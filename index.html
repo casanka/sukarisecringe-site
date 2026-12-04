@@ -266,8 +266,8 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <a href="#vacancies" class="btn b2" data-s><span>Вступить в команду</span></a>
 </div>
 <div class="st rv">
-<div class="sc2 g"><div class="sn" data-c="6">0</div><div class="sl">площадок</div></div>
-<div class="sc2 g"><div class="sn" data-c="4">0</div><div class="sl">ядра команды</div></div>
+<div class="sc2 g"><div class="sn" data-c="4">0</div><div class="sl">площадок</div></div>
+<div class="sc2 g"><div class="sn" data-c="3">0</div><div class="sl">ядра команды</div></div>
 <div class="sc2 g"><div class="sn" data-c="3">0</div><div class="sl">открытых набора</div></div>
 <div class="sc2 g"><div class="sn">∞</div><div class="sl">уровень кринжа</div></div>
 </div></div>
@@ -279,7 +279,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <section class="se" id="vacancies"><div class="w"><div class="sh rv"><div class="tg">03 / НАБОР ОТКРЫТ</div><h2>Вакансии <em>и наборы</em></h2><p class="sd">Хочешь делать контент вместе с нами? Выбирай направление.</p></div><div class="vl" id="vl"></div></div></section>
 <section class="se al" id="platforms"><div class="w"><div class="sh rv"><div class="tg">04 / СЕТЬ</div><h2>Наши <em>площадки</em></h2><p class="sd">Мы везде, где фиолетовый неон встречается с контентом.</p></div><div class="pg" id="pg"></div></div></section>
 <section class="se" id="contacts"><div class="w"><div class="cp g rv"><div class="cg"></div>
-<div><div class="tg">05 / СВЯЗЬ</div><h2>Контакты <em>администрации</em></h2><p class="sd">Сотрудничество, вопросы, предложения — пишите напрямую руководству проекта.</p></div>
+<div><div class="tg">05 / СВЯЗЬ</div><h2>Контакты <em>администрации</em></h2><p class="sd">По вопросам, предложениям и сотрудничеству пишите менеджеру проекта.</p></div>
 <div class="cl" id="cl"></div></div></div></section>
 </main>
 <footer><div class="w fi"><div class="fb"><span class="mk">✦</span> КРИНЖ<b>SUKARISE</b></div><div class="fn">© 2026 · Purple Neon Futurism</div></div></footer>
@@ -310,7 +310,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 const IMG={};
 ['h','d','r'].forEach((k,i)=>{const t=['PURPLE ERA НАЧАЛАСЬ','ДАЙДЖЕСТ НЕДЕЛИ','НАБОР В КОМАНДУ'][i];
 IMG[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e0f35"/><stop offset=".5" stop-color="#2a1245"/><stop offset="1" stop-color="#150a26"/></linearGradient><radialGradient id="g2"><stop offset="0" stop-color="#a855f7" stop-opacity=".9"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient></defs><rect width="1280" height="720" fill="url(#bg)"/><circle cx="960" cy="180" r="220" fill="url(#g2)" opacity=".5"/><circle cx="240" cy="500" r="180" fill="url(#g2)" opacity=".4"/><text x="80" y="560" font-family="Arial" font-weight="900" font-size="64" fill="#e9d5ff">'+t+'</text><text x="80" y="120" font-family="Arial" font-weight="900" font-size="26" fill="#a855f7" letter-spacing="6">КРИНЖ SUKARISE ✦</text></svg>')});
-[['a1','S','#7c3aed','#c026ff'],['a2','N','#8b5cf6','#6d28d9'],['a3','G','#a855f7','#db2777'],['a4','V','#6d28d9','#a855f7']].forEach(([k,l,c1,c2])=>{
+[['a1','T','#7c3aed','#c026ff'],['a2','I','#8b5cf6','#6d28d9'],['a3','H','#a855f7','#db2777']].forEach(([k,l,c1,c2])=>{
 IMG[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect width="240" height="240" fill="url(#a)"/><circle cx="70" cy="60" r="90" fill="#fff" opacity=".18"/><text x="120" y="155" text-anchor="middle" font-family="Arial" font-weight="900" font-size="100" fill="#fff">'+l+'</text></svg>')});
 const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -318,26 +318,23 @@ const fd=d=>{const x=new Date(d);return isNaN(x)?d:x.toLocaleDateString('ru-RU',
 function toast(m,e){const t=document.createElement('div');t.className='to'+(e?' er':'');t.textContent=m;$('#tw').appendChild(t);setTimeout(()=>{t.classList.add('ou');setTimeout(()=>t.remove(),450)},3000)}
 const KEY='sukarise_v1';
 const DEF={posts:[
-{id:1,title:'КРИНЖ SUKARISE запускает новый сезон',ex:'Мы перезапускаем медиа-портал сообщества: новый стиль, новые рубрики и большой набор в команду. Purple-эра начинается прямо сейчас.',body:'Сообщество КРИНЖ SUKARISE официально открывает новый сезон.\n\nЧто изменилось:\n— Обновлённый портал в эстетике Purple Neon Futurism.\n— Новые рубрики: новости, дайджесты, анонсы.\n— Открыт набор редакторов, дизайнеров и модераторов.\n\nСледите за обновлениями на наших площадках!',img:IMG.h,tag:'Анонс',ft:1,date:'2026-12-01'},
-{id:2,title:'Дайджест недели: лучшее от комьюнити',ex:'Топ мемов, обсуждения и творчество участников — всё самое яркое за неделю в одном материале.',body:'Каждую неделю мы собираем лучшие моменты жизни сообщества.\n\nВ выпуске:\n— Топовые работы авторов.\n— Горячие обсуждения.\n— Анонс ближайшего ивента.',img:IMG.d,tag:'Дайджест',ft:0,date:'2026-11-28'},
-{id:3,title:'Открыт набор в креативную команду',ex:'Ищем дизайнеров, монтажеров и авторов. Если ты горишь контентом — тебе к нам.',body:'Мы расширяемся!\n\nПозиции:\n— Графический дизайнер\n— Видеомонтажер\n— Автор публикаций\n\nПереходите в «Вакансии» и подавайте заявку.',img:IMG.r,tag:'Набор',ft:0,date:'2026-11-25'}],
+{id:1,title:'КРИНЖ SUKARISE запускает новый сезон',ex:'Мы перезапускаем медиа-портал сообщества: новый стиль, новые рубрики и набор в команду. Purple-эра начинается прямо сейчас.',body:'Сообщество КРИНЖ SUKARISE официально открывает новый сезон.\n\nЧто изменилось:\n— Обновлённый портал в эстетике Purple Neon Futurism.\n— Новые публикации и площадки для общения.\n— Открыт набор модераторов, видеомонтажёров и авторов.\n\nСледите за обновлениями на наших площадках!',img:IMG.h,tag:'Анонс',ft:1,date:'2026-12-01'},
+{id:3,title:'Открыт набор в команду',ex:'Ищем модератора чатов, видеомонтажёра и автора публикаций.',body:'Мы расширяем команду!\n\nОткрытые направления:\n— Модератор чатов\n— Видеомонтажёр\n— Автор публикаций\n\nПо всем вопросам о вакансиях напиши менеджеру: @CSukaRise.',img:IMG.r,tag:'Набор',ft:0,date:'2026-11-25'}],
 team:[
-{id:1,name:'SUKARISE',role:'Основатель · Vision Lead',av:IMG.a1,bio:'Идейный вдохновитель проекта. Стратегия и атмосфера сообщества.',link:'https://t.me/sukarise'},
-{id:2,name:'NEONOVA',role:'Главный редактор',av:IMG.a2,bio:'Курирует публикации и дайджесты. Превращает хаос в контент.',link:'https://t.me/sukarise'},
-{id:3,name:'GLITCHCAT',role:'Арт-директор',av:IMG.a3,bio:'Автор визуального языка портала. Живёт в оттенках фиолетового.',link:'https://t.me/sukarise'},
-{id:4,name:'VOIDWALKER',role:'Head of Community',av:IMG.a4,bio:'Модерация, ивенты и связь с участниками. Всегда на связи.',link:'https://t.me/sukarise'}],
+{id:1,name:'Tom',role:'Основатель',av:IMG.a1,bio:'Основатель проекта SUKARISE.'},
+{id:2,name:'iriska',role:'Заместитель · правая рука',av:IMG.a2,bio:'Помогает основателю управлять проектом и командой.'},
+{id:3,name:'human',role:'Head of Community',av:IMG.a3,bio:'Отвечает за общение и развитие сообщества.'}],
 vacs:[
-{id:1,title:'Графический дизайнер',desc:'Оформление публикаций, обложек и ивентов в фирменном purple-стиле.',req:'Figma / Photoshop · портфолио',link:'https://t.me/sukarise'},
-{id:2,title:'Видеомонтажер',desc:'Монтаж коротких роликов и нарезок для площадок сообщества.',req:'Premiere / CapCut · примеры работ',link:'https://t.me/sukarise'},
-{id:3,title:'Автор публикаций',desc:'Новости, дайджесты и тексты для портала. Живо и по делу.',req:'Грамотность · юмор · 3–5 ч/нед',link:'https://t.me/sukarise'}],
+{id:1,title:'Модератор чатов',desc:'Помощь с порядком и общением в чатах сообщества.',req:'Ответственность · грамотность',link:'https://t.me/CSukaRise'},
+{id:2,title:'Видеомонтажёр',desc:'Монтаж коротких роликов и нарезок для площадок сообщества.',req:'Premiere / CapCut · примеры работ',link:'https://t.me/CSukaRise'},
+{id:3,title:'Автор публикаций',desc:'Новости и тексты для портала. Живо и по делу.',req:'Грамотность · юмор · 3–5 ч/нед',link:'https://t.me/CSukaRise'}],
 plats:[
-{id:1,name:'Telegram',desc:'Главный канал: новости и анонсы первыми.',url:'https://t.me/sukarise',icon:'tg',ac:'#b06bff'},
-{id:2,name:'Telegram Chat',desc:'Живое общение комьюнити. У нас лампово.',url:'https://t.me/sukarise',icon:'ch',ac:'#8b5cf6'},
-{id:4,name:'TikTok',desc:'Тренды, скетчи и кринж-контент.',url:'https://tiktok.com/@sukarise',icon:'tt',ac:'#a855f7'}],
+{id:1,name:'Основной канал',desc:'Новости и анонсы сообщества.',url:'https://t.me/cringeSukaRiseRes',icon:'tg',ac:'#b06bff'},
+{id:2,name:'Общение',desc:'Чат сообщества.',url:'https://t.me/chatpozorkiSR',icon:'ch',ac:'#8b5cf6'},
+{id:3,name:'Чат продаж',desc:'Объявления и общение по продажам.',url:'https://t.me/sukarise_sell',icon:'ch',ac:'#c026ff'},
+{id:4,name:'TikTok',desc:'Тренды, скетчи и кринж-контент · .sukarise',url:'https://www.tiktok.com/@.sukarise',icon:'tt',ac:'#a855f7'}],
 contacts:[
-{id:1,name:'SUKARISE',role:'Основатель — сотрудничество',url:'https://t.me/sukarise',label:'@sukarise'},
-{id:2,name:'NEONOVA',role:'Редакция — публикации',url:'https://t.me/sukarise',label:'@neonova'},
-{id:3,name:'VOIDWALKER',role:'Комьюнити — предложения',url:'https://t.me/sukarise',label:'@voidwalker'}]};
+{id:1,name:'Менеджер',role:'Связь по всем вопросам',url:'https://t.me/CSukaRise',label:'@CSukaRise'}]};
 let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEF)}catch(e){DB=structuredClone(DEF)}
 const backendSettings=window.SUKARISE_SUPABASE||{};
 let backendClient=null,adminAllowed=false,hasRemoteContent=false;
@@ -399,12 +396,12 @@ $$('.nc',g).forEach(el=>{const o=()=>openPost(+el.dataset.p);el.addEventListener
 function rTeam(){$('#tgr').innerHTML=DB.team.map(m=>`<div class="tc g rv">
 <div class="av"><img src="${esc(m.av||IMG.a1)}" alt="" loading="lazy"></div>
 <div class="tn">${esc(m.name)}</div><div class="tr">${esc(m.role)}</div><p class="tb">${esc(m.bio)}</p>
-${m.link?`<a class="tl" href="${esc(m.link)}" target="_blank" rel="noopener">Связаться ↗</a>`:''}</div>`).join('');obs($('#tgr'))}
+</div>`).join('');obs($('#tgr'))}
 function rVacs(){const l=$('#vl');
 l.innerHTML=DB.vacs.length?DB.vacs.map(v=>`<div class="vc g rv">
 <div><div class="vt">${esc(v.title)} <span class="vo">● ОТКРЫТ</span></div><p class="vd">${esc(v.desc)}</p>
 ${v.req?`<p class="vr"><b>Требования:</b> ${esc(v.req)}</p>`:''}</div>
-<a class="btn bp" href="${esc(v.link||'#contacts')}" ${v.link?'target="_blank" rel="noopener"':''}><span>Подать заявку</span>${AR}</a></div>`).join(''):'<div class="em2 g rv">Активных наборов нет ✦</div>';obs(l)}
+<a class="btn bp" href="https://t.me/CSukaRise" target="_blank" rel="noopener"><span>Подать заявку</span>${AR}</a></div>`).join(''):'<div class="em2 g rv">Активных наборов нет ✦</div>';obs(l)}
 function rPlats(){$('#pg').innerHTML=DB.plats.map(p=>`<a class="pc g rv" style="--ac:${esc(p.ac)}" href="${esc(p.url)}" target="_blank" rel="noopener">
 <span class="pi">${IC[p.icon]||IC.lk}</span><span><span class="pn">${esc(p.name)}</span><span class="pd">${esc(p.desc)}</span></span><span class="pa">${AO}</span></a>`).join('');obs($('#pg'))}
 function rCont(){$('#cl').innerHTML=DB.contacts.map(c=>`<a class="ci" href="${esc(c.url)}" target="_blank" rel="noopener">
