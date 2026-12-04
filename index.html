@@ -216,11 +216,12 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .uz input{display:none}
 @media(max-width:1024px){.pg{grid-template-columns:repeat(2,1fr)}.nc.ft .nm{width:46%}}
 @media(max-width:860px){.bu{display:block}
+.ni{-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav.hd{transform:none}
 .lk{position:fixed;inset:0;z-index:101;flex-direction:column;justify-content:center;gap:8px;background:rgba(13,6,24,.93);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;visibility:hidden;transition:.4s var(--e)}
 .lk.op{opacity:1;visibility:visible}
-.lk a{font-family:Unbounded;font-size:19px;padding:13px 28px;opacity:0;transform:translateY(22px);transition:opacity .5s var(--e),transform .5s var(--e),color .3s var(--e),background .3s var(--e),border-color .3s var(--e),box-shadow .3s var(--e)}
-.lk.op a{opacity:1;transform:none}
-.lk.op a:nth-child(1){transition-delay:.06s}.lk.op a:nth-child(2){transition-delay:.12s}.lk.op a:nth-child(3){transition-delay:.18s}.lk.op a:nth-child(4){transition-delay:.24s}.lk.op a:nth-child(5){transition-delay:.3s}.lk.op a:nth-child(6){transition-delay:.36s}
+.lk a{font-family:Unbounded;font-size:19px;padding:13px 28px;opacity:0;transition:opacity .2s ease,color .3s var(--e),background .3s var(--e),border-color .3s var(--e),box-shadow .3s var(--e)}
+.lk.op a{opacity:1}
 .cp{grid-template-columns:1fr;gap:26px}}
 @media(max-width:640px){.bgg,.o{animation:none}.se{padding:66px 0}.hero{padding:104px 0 70px}.holiday-ribbon{font-size:9px;letter-spacing:.14em;padding:7px 13px}
 .ac{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto;margin-bottom:40px}
@@ -235,6 +236,9 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .fi{flex-direction:column;text-align:center}.md{padding:10px}
 .ea{flex-direction:column-reverse}}
 @media(max-width:380px){.tgr{grid-template-columns:1fr}.t1{font-size:44px}.t2{font-size:36px}.bd{font-size:10.5px;padding:8px 13px}}
+@media(hover:none){.nc.ta,.tc.ta,.vc.ta,.pc.ta,.sc2.ta{transform:none}
+.nc.ta .nm img,.pc.ta .pi{transform:none}
+.ci:active,.lk a:hover,.lk a:focus-visible,.lk a:active{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bgg,.o,.mt,.hf,.mk,.t2,.bp,.snow::before,.snow::after,.snowflakes span,.ni::before{animation:none!important}.rv,.rt{transition-duration:.01s}.lk a{transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
