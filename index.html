@@ -144,6 +144,11 @@ h2 em{font-style:normal;background:linear-gradient(100deg,var(--v),var(--lav));-
 .vd{color:var(--dim);font-size:14px;margin-top:7px}
 .vr{margin-top:8px;font-size:12.5px;color:var(--lav)}
 .em2{text-align:center;color:var(--dim);padding:36px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin-inline:auto;list-style:none}
+.rule{display:flex;align-items:flex-start;gap:14px;padding:20px}
+.rule-n{flex:0 0 36px;height:36px;display:grid;place-items:center;border:1px solid rgba(196,181,253,.28);border-radius:12px;background:rgba(168,85,247,.12);color:var(--lav);font-family:Unbounded;font-size:11px;font-weight:700}
+.rule h3{font-family:Unbounded;font-size:13px;font-weight:700;margin:2px 0 6px}
+.rule p{color:var(--dim);font-size:13px}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pc{position:relative;display:flex;align-items:center;gap:16px;padding:22px 24px;overflow:hidden;transition:transform .4s var(--e),box-shadow .4s,border-color .4s;-webkit-tap-highlight-color:transparent}
 .pc::after{content:'';position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,var(--ac,#a855f7),transparent 70%);opacity:.14;transition:.4s}
@@ -235,6 +240,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .vc{grid-template-columns:1fr;padding:20px}
 .pg{grid-template-columns:1fr;gap:11px}.pc{padding:16px 18px}
 .ci{flex-wrap:wrap;padding:14px}.cb{margin-left:58px}
+.rules{grid-template-columns:1fr;gap:11px}.rule{padding:17px}
 .fi{flex-direction:column;text-align:center}.md{padding:10px}
 .ea{flex-direction:column-reverse}}
 @media(max-width:380px){.tgr{grid-template-columns:1fr}.t1{font-size:44px}.t2{font-size:36px}.bd{font-size:10.5px;padding:8px 13px}}
@@ -278,7 +284,17 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <section class="se al" id="team"><div class="w"><div class="sh rv"><div class="tg">02 / ЯДРО</div><h2>Команда <em>проекта</em></h2><p class="sd">Люди, которые держат портал в неоновом спектре.</p></div><div class="tgr" id="tgr"></div></div></section>
 <section class="se" id="vacancies"><div class="w"><div class="sh rv"><div class="tg">03 / НАБОР ОТКРЫТ</div><h2>Вакансии <em>и наборы</em></h2><p class="sd">Хочешь делать контент вместе с нами? Выбирай направление.</p></div><div class="vl" id="vl"></div></div></section>
 <section class="se al" id="platforms"><div class="w"><div class="sh rv"><div class="tg">04 / СЕТЬ</div><h2>Наши <em>площадки</em></h2><p class="sd">Мы везде, где фиолетовый неон встречается с контентом.</p></div><div class="pg" id="pg"></div></div></section>
-<section class="se" id="rules"><div class="w"><div class="sh rv"><div class="tg">05 / ИНФОРМАЦИЯ</div><h2><em>Правила</em> сообщества</h2><p class="sd">Основные правила сообщества опубликуем здесь.</p></div><div class="em2 g rv">Правила сообщества скоро появятся ✦</div></div></section>
+<section class="se" id="rules"><div class="w"><div class="sh rv"><div class="tg">05 / ИНФОРМАЦИЯ</div><h2><em>Правила</em> сообщества</h2><p class="sd">Правила для участников наших каналов и чатов. Общаемся уважительно и сохраняем комфортную атмосферу.</p></div>
+<ol class="rules">
+<li class="rule g rv"><span class="rule-n">01</span><div><h3>Уважайте друг друга</h3><p>Без оскорблений, травли, угроз и дискриминации. Обсуждайте идеи, а не нападайте на людей.</p></div></li>
+<li class="rule g rv"><span class="rule-n">02</span><div><h3>Без спама и флуда</h3><p>Не засоряйте чат повторяющимися сообщениями, массовыми отметками и бессмысленными цепочками.</p></div></li>
+<li class="rule g rv"><span class="rule-n">03</span><div><h3>Публикуйте уместный контент</h3><p>Не размещайте шокирующие материалы, откровенный контент и незаконные материалы. Учитывайте тему площадки.</p></div></li>
+<li class="rule g rv"><span class="rule-n">04</span><div><h3>Не рекламируйте без разрешения</h3><p>Рекламные сообщения, массовые приглашения и продвижение своих проектов — только с согласия администрации.</p></div></li>
+<li class="rule g rv"><span class="rule-n">05</span><div><h3>Берегите личные данные</h3><p>Не публикуйте чужие адреса, телефоны, переписки и другие личные данные без явного согласия человека.</p></div></li>
+<li class="rule g rv"><span class="rule-n">06</span><div><h3>Проверяйте ссылки и файлы</h3><p>Не отправляйте подозрительные ссылки, вредоносные файлы и предложения, похожие на мошенничество.</p></div></li>
+<li class="rule g rv"><span class="rule-n">07</span><div><h3>Соблюдайте правила площадок</h3><p>Следуйте правилам Telegram, TikTok и других сервисов, а также просьбам администрации по порядку в чате.</p></div></li>
+<li class="rule g rv"><span class="rule-n">08</span><div><h3>Решение проблем — через администрацию</h3><p>Если возник конфликт или заметили нарушение, обратитесь к менеджеру. За нарушения возможны предупреждение, ограничение доступа или бан.</p></div></li>
+</ol></div></section>
 <section class="se al" id="services"><div class="w"><div class="sh rv"><div class="tg">06 / УСЛУГИ</div><h2>Платные <em>услуги</em></h2><p class="sd">Здесь появятся описание услуг и цены.</p></div><div class="em2 g rv">Список услуг скоро появится ✦</div></div></section>
 <section class="se" id="contacts"><div class="w"><div class="cp g rv"><div class="cg"></div>
 <div><div class="tg">07 / СВЯЗЬ</div><h2>Контакты <em>администрации</em></h2><p class="sd">По вопросам, предложениям и сотрудничеству пишите менеджеру проекта.</p></div>
