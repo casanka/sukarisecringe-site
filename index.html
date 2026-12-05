@@ -339,7 +339,7 @@ const DEF={posts:[
 {id:1,title:'КРИНЖ SUKARISE запускает новый сезон',ex:'Мы перезапускаем медиа-портал сообщества: новый стиль, новые рубрики и набор в команду. Purple-эра начинается прямо сейчас.',body:'Сообщество КРИНЖ SUKARISE официально открывает новый сезон.\n\nЧто изменилось:\n— Обновлённый портал в эстетике Purple Neon Futurism.\n— Новые публикации и площадки для общения.\n— Открыт набор модераторов, видеомонтажёров и авторов.\n\nСледите за обновлениями на наших площадках!',img:IMG.h,tag:'Анонс',ft:1,date:'2026-12-01'},
 {id:3,title:'Открыт набор в команду',ex:'Ищем модератора чатов, видеомонтажёра и автора публикаций.',body:'Мы расширяем команду!\n\nОткрытые направления:\n— Модератор чатов\n— Видеомонтажёр\n— Автор публикаций\n\nПо всем вопросам о вакансиях напиши менеджеру: @CSukaRise.',img:IMG.r,tag:'Набор',ft:0,date:'2026-11-25'}],
 team:[
-{id:1,name:'Tom',role:'Создатель КРИНЖ SUKARISE',av:IMG.a1,bio:'Создатель сообщества КРИНЖ SUKARISE и владелец его канала.'},
+{id:1,name:'Tom',role:'Создатель КРИНЖ SUKARISE',av:'assets/tom.png',bio:'Создатель сообщества КРИНЖ SUKARISE и владелец его канала.'},
 {id:2,name:'iriska',role:'Заместитель · правая рука создателя',av:IMG.a2,bio:'Помогает создателю вести КРИНЖ SUKARISE и команду.'},
 {id:3,name:'human',role:'Head of Community',av:IMG.a3,bio:'Отвечает за общение и развитие сообщества.'}],
 vacs:[
@@ -443,6 +443,8 @@ if(error)throw error;
 if(!data){hasRemoteContent=false;return}
 if(!isValidContent(data.payload))throw new Error('В базе сайта повреждены данные. Обратись за помощью до изменения записей.');
 DB=data.payload;
+const owner=DB.team.find(member=>member.name==='Tom');
+if(owner)owner.av='assets/tom.png';
 DB.plats=DB.plats.filter(p=>!['youtube','vk','discord'].includes(String(p.name).trim().toLowerCase()));
 hasRemoteContent=true;
 saveLocal();
