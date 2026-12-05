@@ -95,6 +95,13 @@ h1{font-family:Unbounded;font-weight:900;line-height:.98;margin-bottom:24px}
 .mt{display:flex;width:max-content;animation:mqa 30s linear infinite}
 .mt span{font-family:Unbounded;font-weight:600;font-size:13px;letter-spacing:.22em;color:rgba(196,181,253,.4);white-space:nowrap}
 @keyframes mqa{to{transform:translateX(-50%)}}
+.about-panel{max-width:900px;margin-inline:auto;padding:clamp(24px,5vw,46px);text-align:center}
+.about-copy{max-width:700px;margin:14px auto 0;color:var(--dim);font-size:clamp(15px,2vw,17px)}
+.about-points{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.about-point{padding:18px 14px}
+.about-point b{display:block;font-family:Unbounded;font-size:13px;color:var(--lav);margin-bottom:6px}
+.about-point span{color:var(--dim);font-size:13px}
+.about-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .se{padding:90px 0;position:relative}
 .al::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent,rgba(42,18,69,.35) 20%,rgba(42,18,69,.35) 80%,transparent)}
 .sh{text-align:center;max-width:620px;margin:0 auto 48px}
@@ -241,6 +248,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 .pg{grid-template-columns:1fr;gap:11px}.pc{padding:16px 18px}
 .ci{flex-wrap:wrap;padding:14px}.cb{margin-left:58px}
 .rules{grid-template-columns:1fr;gap:11px}.rule{padding:17px}
+.about-points{grid-template-columns:1fr;gap:10px;margin:20px 0}
 .fi{flex-direction:column;text-align:center}.md{padding:10px}
 .ea{flex-direction:column-reverse}}
 @media(max-width:380px){.tgr{grid-template-columns:1fr}.t1{font-size:44px}.t2{font-size:36px}.bd{font-size:10.5px;padding:8px 13px}}
@@ -257,7 +265,7 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <header class="nav" id="nav"><div class="ni w">
 <a href="#hero" class="lg" data-s><span class="mk">✦</span>КРИНЖ<b>SUKARISE</b></a>
 <nav class="lk" id="lk">
-<a href="#news" data-s>Новости</a><a href="#team" data-s>Команда</a><a href="#vacancies" data-s>Вакансии</a><a href="#platforms" data-s>Площадки</a><a href="#rules" data-s>Правила</a><a href="#services" data-s>Платные услуги</a><a href="#contacts" data-s>Контакты</a><a href="#" id="oa" class="nav-admin">Админ</a>
+<a href="#about" data-s>О комьюнити</a><a href="#news" data-s>Новости</a><a href="#team" data-s>Команда</a><a href="#vacancies" data-s>Вакансии</a><a href="#platforms" data-s>Площадки</a><a href="#rules" data-s>Правила</a><a href="#services" data-s>Платные услуги</a><a href="#contacts" data-s>Контакты</a><a href="#" id="oa" class="nav-admin">Админ</a>
 </nav>
 <button class="bu" id="bu" aria-label="Меню"><span></span><span></span><span></span></button>
 </div></header>
@@ -280,6 +288,15 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <div class="hf h1 g">✦ purple era</div><div class="hf h2 g">◈ est. community</div>
 </section>
 <div class="mq"><div class="mt"><span>КРИНЖ ✦ SUKARISE ✦ PURPLE ERA ✦ НЕОН ✦ КОМЬЮНИТИ ✦ КРИНЖ ✦ SUKARISE ✦ PURPLE ERA ✦ НЕОН ✦ КОМЬЮНИТИ ✦&nbsp;</span><span>КРИНЖ ✦ SUKARISE ✦ PURPLE ERA ✦ НЕОН ✦ КОМЬЮНИТИ ✦ КРИНЖ ✦ SUKARISE ✦ PURPLE ERA ✦ НЕОН ✦ КОМЬЮНИТИ ✦&nbsp;</span></div></div>
+<section class="se" id="about"><div class="w"><div class="about-panel g rv"><div class="tg">О СООБЩЕСТВЕ</div><h2>КРИНЖ SUKARISE — <em>для своих</em></h2>
+<p class="about-copy">Это комьюнити вокруг мемов, творчества и живого общения. Здесь можно следить за новостями, делиться идеями, общаться в чате или присоединиться к команде — выбирай, что тебе ближе.</p>
+<div class="about-points">
+<div class="about-point"><b>СМОТРИ</b><span>Новости и публикации сообщества</span></div>
+<div class="about-point"><b>ОБЩАЙСЯ</b><span>Знакомься и участвуй в жизни чата</span></div>
+<div class="about-point"><b>СОЗДАВАЙ</b><span>Предлагай идеи и присоединяйся к команде</span></div>
+</div>
+<div class="about-actions"><a class="btn bp" href="https://t.me/chatpozorkiSR" target="_blank" rel="noopener">Зайти в чат ↗</a><a class="btn b2" href="https://t.me/cringeSukaRiseRes" target="_blank" rel="noopener">Основной канал ↗</a></div>
+</div></div></section>
 <section class="se" id="news"><div class="w"><div class="sh rv"><div class="tg">01 / ЛЕНТА</div><h2>Новости <em>и публикации</em></h2><p class="sd">Главное из жизни сообщества — анонсы, важные новости и наборы.</p></div><div class="ng" id="ng"></div></div></section>
 <section class="se al" id="team"><div class="w"><div class="sh rv"><div class="tg">02 / ЯДРО</div><h2>Команда <em>проекта</em></h2><p class="sd">Люди, которые держат портал в неоновом спектре.</p></div><div class="tgr" id="tgr"></div></div></section>
 <section class="se" id="vacancies"><div class="w"><div class="sh rv"><div class="tg">03 / НАБОР ОТКРЫТ</div><h2>Вакансии <em>и наборы</em></h2><p class="sd">Хочешь делать контент вместе с нами? Выбирай направление.</p></div><div class="vl" id="vl"></div></div></section>
