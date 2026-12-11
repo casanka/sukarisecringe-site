@@ -137,6 +137,7 @@ h2 em{font-style:normal;background:linear-gradient(100deg,var(--v),var(--lav));-
 .vo{font-size:9.5px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:100px;color:#d8ffe9;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.35)}
 .vd{color:var(--dim);font-size:14px;margin-top:7px}
 .vr{margin-top:8px;font-size:12.5px;color:var(--lav)}
+.sp{font-weight:700;color:#d8b4fe;margin:6px 0 4px;font-size:1.05rem}
 .em2{text-align:center;color:var(--dim);padding:36px}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:900px;margin-inline:auto;list-style:none}
 .rule{display:flex;align-items:flex-start;gap:14px;padding:20px}
@@ -297,7 +298,10 @@ footer{border-top:1px solid rgba(196,181,253,.1);padding:30px 0 calc(30px + env(
 <li class="rule g rv"><span class="rule-n">07</span><div><h3>Соблюдайте правила площадок</h3><p>Следуйте правилам Telegram, TikTok и других сервисов, а также просьбам администрации по порядку в чате.</p></div></li>
 <li class="rule g rv"><span class="rule-n">08</span><div><h3>Решение проблем — через администрацию</h3><p>Если возник конфликт или заметили нарушение, обратитесь к менеджеру. За нарушения возможны предупреждение, ограничение доступа или бан.</p></div></li>
 </ol></div></section>
-<section class="se al" id="services"><div class="w"><div class="sh rv"><div class="tg">06 / УСЛУГИ</div><h2>Платные <em>услуги</em></h2><p class="sd">Здесь появятся описание услуг и цены.</p></div><div class="em2 g rv">Список услуг скоро появится ✦</div></div></section>
+<section class="se al" id="services"><div class="w"><div class="sh rv"><div class="tg">06 / УСЛУГИ</div><h2>Платные <em>услуги</em></h2><p class="sd">🚨 Нововведение на канале. Теперь у каждого есть возможность защитить себя от публикаций.</p></div><div class="vl">
+<div class="vc g rv"><div><div class="vt">Удаление поста</div><p class="sp">⭐ 50 звёзд · 74 ₽ · 50 грн</p><p class="vd">Удаляем конкретную публикацию по вашему запросу.</p></div><a class="btn bp" href="https://t.me/CSukaRise" target="_blank" rel="noopener"><span>Заказать</span></a></div>
+<div class="vc g rv"><div><div class="vt">Полная защита</div><p class="sp">⭐ 150 звёзд · 220 ₽ · 100 грн</p><p class="vd">Ваш персонаж навсегда исключается из публикаций канала — ни при каких обстоятельствах он не будет опубликован.</p></div><a class="btn bp" href="https://t.me/CSukaRise" target="_blank" rel="noopener"><span>Заказать</span></a></div>
+</div></div></section>
 <section class="se" id="contacts"><div class="w"><div class="cp g rv"><div class="cg"></div>
 <div><div class="tg">07 / СВЯЗЬ</div><h2>Контакты <em>администрации</em></h2><p class="sd">По вопросам, предложениям и сотрудничеству пишите менеджеру проекта.</p></div>
 <div class="cl" id="cl"></div></div></div></section>
@@ -353,7 +357,8 @@ plats:[
 {id:1,name:'Основной канал',desc:'Новости и анонсы сообщества.',url:'https://t.me/cringeSukaRiseRes',icon:'tg',ac:'#b06bff'},
 {id:2,name:'Общение',desc:'Чат сообщества.',url:'https://t.me/chatpozorkiSR',icon:'ch',ac:'#8b5cf6'},
 {id:3,name:'Чат продаж',desc:'Объявления и общение по продажам.',url:'https://t.me/sukarise_sell',icon:'ch',ac:'#c026ff'},
-{id:4,name:'TikTok',desc:'Тренды, скетчи и кринж-контент · .sukarise',url:'https://www.tiktok.com/@.sukarise',icon:'tt',ac:'#a855f7'}],
+{id:4,name:'TikTok',desc:'Тренды, скетчи и кринж-контент · .sukarise',url:'https://www.tiktok.com/@.sukarise',icon:'tt',ac:'#a855f7'},
+{id:5,name:'Канал SukaLve',desc:'Ещё один канал сообщества.',url:'https://t.me/sukalve',icon:'tg',ac:'#9333ea'}],
 contacts:[
 {id:1,name:'Менеджер',role:'Связь по всем вопросам',url:'https://t.me/CSukaRise',label:'@CSukaRise'}]};
 let DB;try{DB=JSON.parse(localStorage.getItem(KEY))||structuredClone(DEF)}catch(e){DB=structuredClone(DEF)}
@@ -372,6 +377,8 @@ saveLocal()
 const platsBeforeCleanup=DB.plats.length;
 DB.plats=DB.plats.filter(p=>!['youtube','vk','discord'].includes(String(p.name).trim().toLowerCase()));
 if(DB.plats.length!==platsBeforeCleanup)saveLocal();
+const ensurePlats=()=>{if(!DB.plats.some(p=>/t\.me\/sukalve\/?$/i.test(String(p.url||'')))){DB.plats.push({id:DB.plats.length?Math.max(...DB.plats.map(x=>x.id))+1:1,name:'Канал SukaLve',desc:'Ещё один канал сообщества.',url:'https://t.me/sukalve',icon:'tg',ac:'#9333ea'});return true}return false};
+if(ensurePlats())saveLocal();
 const nid=a=>a.length?Math.max(...a.map(x=>x.id))+1:1;
 (function(){const n=$('#nav'),b=$('#bu'),l=$('#lk');let ly=0;
 addEventListener('scroll',()=>{const y=scrollY;n.classList.toggle('sc',y>30);
@@ -440,6 +447,7 @@ DB=data.payload;
 const owner=DB.team.find(member=>member.name==='Tom');
 if(owner)owner.av='assets/tom.jpg';
 DB.plats=DB.plats.filter(p=>!['youtube','vk','discord'].includes(String(p.name).trim().toLowerCase()));
+ensurePlats();
 hasRemoteContent=true;
 saveLocal();
 renderAll()
