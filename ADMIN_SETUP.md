@@ -1,58 +1,47 @@
 # Подключение закрытой админ-панели
 
-Панель использует вход через GitHub и базу Supabase. На сайт добавляются только URL проекта и публичный publishable key. GitHub client secret хранится только в настройках Supabase и никогда не добавляется в репозиторий.
+Панель открывается по отдельному адресу: `https://sukarisecringe.lol/#admin`. Вход по почте и паролю через Supabase. Регистрации на сайте нет. Кнопка «Админ» появляется в меню только у вошедшего владельца.
 
-## 1. Создать проект Supabase
+Адрес панели не секрет: данные защищает не он, а правила доступа в базе. Менять содержимое может только пользователь из таблицы `site_admins`.
 
-Создай проект в Supabase и сохрани его пароль базы в надёжном месте. В настройках проекта открой Authentication → Providers → GitHub и включи провайдер. Supabase покажет Callback URL вида `https://<project-ref>.supabase.co/auth/v1/callback`.
+## 1. Создать таблицы и правила доступа
 
-## 2. Настроить GitHub OAuth
+В Supabase открой SQL Editor и выполни содержимое файла `supabase/schema.sql`. Повторный запуск безопасен. Правила такие:
 
-В GitHub открой Settings → Developer settings → OAuth Apps → New OAuth App:
+- читать данные сайта могут все;
+- добавлять и менять их может только пользователь из `site_admins`;
+- саму таблицу `site_admins` нельзя прочитать или изменить с сайта.
 
-- Homepage URL: `https://casanka.github.io/sukarisecringe-site/`
-- Authorization callback URL: Callback URL, скопированный из настроек Supabase
+## 2. Настроить вход
 
-После создания скопируй Client ID и создай Client secret. Внеси оба значения только в Authentication → Providers → GitHub в панели Supabase. Не присылай Client secret в чат и не записывай его в файлы сайта.
+В Supabase открой Authentication → Sign In / Providers:
 
-В Authentication → URL Configuration укажи адрес сайта в Site URL и Redirect URLs:
+1. Email оставь включённым.
+2. Выключи «Allow new users to sign up», чтобы никто не мог зарегистрироваться.
+3. GitHub оставь выключенным.
 
-`https://sukarisecringe.lol/`
+## 3. Создать своего пользователя
 
-GitHub Pages перенаправляет адрес `casanka.github.io` на собственный домен. Вход разрешён только по HTTPS; пока в браузере адрес сайта начинается с `http://`, не нажимай вход в админку. Сначала в GitHub → Settings → Pages дождись выпуска сертификата и включи Enforce HTTPS.
+Открой Authentication → Users → Add user → Create new user. Укажи свою почту и длинный уникальный пароль, отметь «Auto Confirm User». Никому не присылай пароль и не записывай его в файлы сайта.
 
-## 3. Создать таблицы и правила доступа
+## 4. Выдать доступ владельцу
 
-В Supabase открой SQL Editor и выполни содержимое файла `supabase/schema.sql`.
-
-Правила разрешают всем посетителям только читать данные сайта. Изменять данные может только GitHub-пользователь, чей UUID добавлен в `site_admins`.
-
-## 4. Подключить проект к сайту
-
-В настройках Supabase скопируй Project URL и publishable key (или legacy anon key). Запиши их в `supabase-config.js`:
-
-```js
-window.SUKARISE_SUPABASE = {
-  url: "https://твой-project-ref.supabase.co",
-  publishableKey: "твой-публичный-ключ",
-  ownerUserId: ""
-};
-```
-
-URL и publishable key публичны и предназначены для клиентского сайта; безопасность обеспечивает RLS из `supabase/schema.sql`. Никогда не вставляй сюда `service_role` key или GitHub Client secret.
-
-Опубликуй изменения и открой GitHub Pages. В навигации появится «Админ». Войди именно в GitHub-аккаунт `casanka`; панель покажет UUID вошедшего пользователя.
-
-## 5. Разрешить доступ только владельцу
-
-Скопируй UUID из панели и:
-
-1. Вставь его в `ownerUserId` в `supabase-config.js`.
-2. В Supabase SQL Editor выполни, заменив UUID на свой:
+В SQL Editor выполни, подставив свою почту строчными буквами:
 
 ```sql
 insert into public.site_admins (user_id)
-values ('00000000-0000-0000-0000-000000000000');
+select id from auth.users where email = 'твоя-почта@example.com'
+on conflict do nothing;
 ```
 
-Опубликуй обновлённый `supabase-config.js`. После этого войти в панель и сохранять изменения сможет только аккаунт GitHub с этим UUID. Новые пользователи GitHub могут увидеть кнопку входа, но база не даст им изменять содержимое.
+Проверь, что в таблице ровно один человек, и это ты:
+
+```sql
+select u.email from public.site_admins a join auth.users u on u.id = a.user_id;
+```
+
+## 5. Подключение к сайту
+
+В `supabase-config.js` записаны Project URL и publishable key. Они публичны и предназначены для клиентского сайта. Никогда не вставляй туда `service_role` или secret key.
+
+Вход работает только по HTTPS. При первом входе в пустую базу туда сохраняется содержимое, которое сайт показывает в этом браузере.
