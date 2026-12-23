@@ -1,0 +1,13 @@
+/* Вариант меню 3: меню-панель внизу экрана, вся залита одним переливающимся градиентом.
+   Подключается в index.html после theme-winter.css. */
+.lk a,.lk .nav-admin{color:#fff;border-color:transparent}
+.lk .nav-admin{border-color:rgba(255,255,255,.55)}
+.lk a:hover,.lk a:focus-visible,.lk a:active{color:#1a2f7a;background:#fff;border-color:#fff}
+.lk{background:linear-gradient(90deg,#1746b0,#0b74b0 18%,#4f5bea 36%,#8b35e8 54%,#b52aaa 72%,#5b45dd 88%,#1746b0) 0 0/200% 100%;animation:menushimmer 14s linear infinite}
+@media(min-width:861px){.nav.hd{transform:none}.ni{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(247,251,255,.94);width:max-content;padding:12px 26px}.lg{font-size:16px}
+.lk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);justify-content:center;padding:7px;gap:2px;border-radius:100px;border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 36px rgba(50,50,170,.38)}
+.lk a{min-height:42px;padding:9px 14px;border-radius:100px;white-space:nowrap}.tw{bottom:92px}footer{padding-bottom:100px}}
+@media(min-width:861px) and (max-width:1100px){.lk a{padding:8px 9px;font-size:12.5px}}
+@media(max-width:860px){.lk{align-items:center;gap:6px;padding:70px 20px 20px}.lk a{justify-content:center;font-size:19px}.bu.op span{background:#fff}}
+@keyframes menushimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.lk,.lk a{animation:none!important}}

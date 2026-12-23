@@ -1,0 +1,11 @@
+/* Вариант меню 2: одна строка, стеклянные кнопки с переливающейся рамкой.
+   Подключается в index.html после theme-winter.css. */
+.lk a,.lk .nav-admin{color:#173a78;border:2px solid transparent;background:linear-gradient(#f7fbff,#f7fbff) padding-box,linear-gradient(90deg,#1746b0,#0b74b0 18%,#4f5bea 36%,#8b35e8 54%,#b52aaa 72%,#5b45dd 88%,#1746b0) 0 0/200% 100% border-box;animation:menushimmer2 9s linear infinite}
+.lk a:nth-child(1){animation-delay:-1s}.lk a:nth-child(2){animation-delay:-2s}.lk a:nth-child(3){animation-delay:-3s}.lk a:nth-child(4){animation-delay:-4s}.lk a:nth-child(5){animation-delay:-5s}.lk a:nth-child(6){animation-delay:-6s}.lk a:nth-child(7){animation-delay:-7s}.lk a:nth-child(8){animation-delay:-8s}.lk a:nth-child(9){animation-delay:-9s}
+.lk a:hover,.lk a:focus-visible,.lk a:active{color:#fff;border-color:transparent;background:linear-gradient(90deg,#1746b0,#0b74b0 18%,#4f5bea 36%,#8b35e8 54%,#b52aaa 72%,#5b45dd 88%,#1746b0) 0 0/200% 100% border-box;animation-name:menushimmer;box-shadow:0 8px 20px rgba(80,70,220,.32)}
+@keyframes menushimmer2{to{background-position:0 0,-200% 0}}
+@media(min-width:861px){.lk{gap:6px}.lk a{min-height:38px;padding:6px 11px;font-size:13px;border-radius:12px}}
+@media(min-width:861px) and (max-width:1180px){.ni{flex-direction:column;gap:10px}.lk{flex-wrap:wrap;justify-content:center}.hero{padding-top:160px}}
+@media(max-width:860px){.lk{align-items:stretch;gap:10px;padding:86px 24px 24px}.lk a{justify-content:center;min-height:54px;padding:10px 20px;font-size:15px;border-radius:18px}}
+@keyframes menushimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.lk,.lk a{animation:none!important}}
