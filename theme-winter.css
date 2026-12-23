@@ -1,0 +1,74 @@
+/* Зимняя тема: дополняет theme-light.css, подключается после неё.
+   Чтобы оставить просто светлый вид, уберите подключение этого файла в index.html. */
+:root{--v:#3b6fd4;--hot:#7c3aed;--lav:#2f5fb8;--dim:#465a78;--ink:#10233f;--gb:rgba(96,150,214,.25);--gl:0 10px 30px rgba(59,111,212,.2);--cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='26'%3E%3Cpath d='M0 0H240V9C228 9 226 17 214 17S200 10 188 10 176 22 162 22 148 11 134 11 122 16 110 16 98 9 86 9 74 20 60 20 46 10 34 10 28 16 20 16 8 9 0 9Z' transform='translate(0 2.5)' fill='%238fbbe6' opacity='.45'/%3E%3Cpath d='M0 0H240V9C228 9 226 17 214 17S200 10 188 10 176 22 162 22 148 11 134 11 122 16 110 16 98 9 86 9 74 20 60 20 46 10 34 10 28 16 20 16 8 9 0 9Z' fill='%23fff'/%3E%3C/svg%3E")}
+body{background:#eaf3fc}
+
+/* Морозное небо с лёгким сиянием */
+.bgg{background:radial-gradient(ellipse 60% 34% at 22% 6%,rgba(167,243,208,.42),transparent 70%),radial-gradient(ellipse 58% 38% at 78% 10%,rgba(196,181,253,.55),transparent 70%),radial-gradient(ellipse 70% 45% at 50% 100%,rgba(255,255,255,.95),transparent 70%),linear-gradient(180deg,#bcd9f6,#d9eafb 45%,#f1f7fe)}
+.o1{background:radial-gradient(circle,rgba(147,197,253,.5),transparent 70%)}
+.o2{background:radial-gradient(circle,rgba(165,180,252,.35),transparent 70%)}
+.gr{display:none}
+.al::before{background:linear-gradient(180deg,transparent,rgba(255,255,255,.55) 20%,rgba(255,255,255,.55) 80%,transparent)}
+
+/* Снегопад идёт за текстом и карточками, чтобы не мешать читать */
+.snow{z-index:-1;opacity:1}
+.snow::before,.snow::after{background-image:radial-gradient(5px 5px at 24px 36px,#fff 45%,transparent 100%),radial-gradient(4px 4px at 118px 92px,#fff 45%,transparent 100%),radial-gradient(4px 4px at 196px 154px,rgba(255,255,255,.95) 45%,transparent 100%),radial-gradient(3px 3px at 78px 196px,#fff 45%,transparent 100%)}
+.snowflakes span{color:#8dbcec;opacity:.75}
+
+/* Сугробы и ёлки на первом экране */
+.hero{padding-bottom:120px}
+.hero::before,.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;pointer-events:none}
+.hero::before{height:300px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260'%3E%3Crect x='296.7' y='236.8' width='6.6' height='15.4' fill='%237a8fb0'/%3E%3Cpath d='M300 197.2L329.7 239.0Q314.9 243.9 300 241.2T270.3 239.0Z' fill='%23b0cdea'/%3E%3Cpath d='M300 197.2L329.7 239.0Q318.4 235.2 308.9 223.1Q300 218.1 291.1 223.1Q281.6 235.2 270.3 239.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M300 177.4L324.8 217.0Q312.4 221.9 300 219.2T275.2 217.0Z' fill='%23b0cdea'/%3E%3Cpath d='M300 177.4L324.8 217.0Q315.3 213.2 307.4 202.0Q300 197.2 292.6 202.0Q284.7 213.2 275.2 217.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M300 157.6L319.2 193.9Q309.6 198.8 300 196.1T280.8 193.9Z' fill='%23b0cdea'/%3E%3Cpath d='M300 157.6L319.2 193.9Q311.9 190.1 305.8 180.1Q300 175.8 294.2 180.1Q288.1 190.1 280.8 193.9Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M300 140.0L313.2 170.8Q306.6 175.8 300 173.0T286.8 170.8Z' fill='%23b0cdea'/%3E%3Cpath d='M300 140.0L313.2 170.8Q308.2 167.0 304.0 159.1Q300 155.4 296.0 159.1Q291.8 167.0 286.8 170.8Z' fill='%23fff' opacity='.92'/%3E%3Crect x='210.5' y='234.0' width='9.0' height='21.0' fill='%237a8fb0'/%3E%3Cpath d='M215 180.0L255.5 237.0Q235.2 243.8 215 240.0T174.5 237.0Z' fill='%238fb5dc'/%3E%3Cpath d='M215 180.0L255.5 237.0Q240.1 231.8 227.2 215.3Q215 208.5 202.8 215.3Q189.9 231.8 174.5 237.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M215 153.0L248.8 207.0Q231.9 213.8 215 210.0T181.2 207.0Z' fill='%238fb5dc'/%3E%3Cpath d='M215 153.0L248.8 207.0Q235.9 201.8 225.1 186.5Q215 180.0 204.9 186.5Q194.1 201.8 181.2 207.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M215 126.0L241.2 175.5Q228.1 182.2 215 178.5T188.8 175.5Z' fill='%238fb5dc'/%3E%3Cpath d='M215 126.0L241.2 175.5Q231.3 170.2 222.9 156.7Q215 150.8 207.1 156.7Q198.7 170.2 188.8 175.5Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M215 102.0L233.0 144.0Q224.0 150.8 215 147.0T197.0 144.0Z' fill='%238fb5dc'/%3E%3Cpath d='M215 102.0L233.0 144.0Q226.2 138.8 220.4 128.0Q215 123.0 209.6 128.0Q203.8 138.8 197.0 144.0Z' fill='%23fff' opacity='.92'/%3E%3Crect x='48.3' y='232.2' width='11.4' height='26.6' fill='%237a8fb0'/%3E%3Cpath d='M54 163.8L105.3 236.0Q79.7 244.6 54 239.8T2.7 236.0Z' fill='%238fb5dc'/%3E%3Cpath d='M54 163.8L105.3 236.0Q85.8 229.3 69.4 208.6Q54 199.9 38.6 208.6Q22.2 229.3 2.7 236.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M54 129.6L96.8 198.0Q75.4 206.6 54 201.8T11.2 198.0Z' fill='%238fb5dc'/%3E%3Cpath d='M54 129.6L96.8 198.0Q80.5 191.3 66.8 172.0Q54 163.8 41.2 172.0Q27.5 191.3 11.2 198.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M54 95.4L87.2 158.1Q70.6 166.7 54 161.9T20.8 158.1Z' fill='%238fb5dc'/%3E%3Cpath d='M54 95.4L87.2 158.1Q74.6 151.4 64.0 134.3Q54 126.8 44.0 134.3Q33.4 151.4 20.8 158.1Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M54 65.0L76.8 118.2Q65.4 126.8 54 122.0T31.2 118.2Z' fill='%238fb5dc'/%3E%3Cpath d='M54 65.0L76.8 118.2Q68.1 111.5 60.8 98.0Q54 91.6 47.2 98.0Q39.9 111.5 31.2 118.2Z' fill='%23fff' opacity='.92'/%3E%3Crect x='118.0' y='229.8' width='14.1' height='32.9' fill='%237a8fb0'/%3E%3Cpath d='M125 145.2L188.4 234.5Q156.7 245.1 125 239.2T61.5 234.5Z' fill='%236f9ccb'/%3E%3Cpath d='M125 145.2L188.4 234.5Q164.3 226.3 144.0 200.6Q125 189.8 106.0 200.6Q85.7 226.3 61.5 234.5Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M125 102.9L177.9 187.5Q151.4 198.1 125 192.2T72.1 187.5Z' fill='%236f9ccb'/%3E%3Cpath d='M125 102.9L177.9 187.5Q157.8 179.3 140.9 155.4Q125 145.2 109.1 155.4Q92.2 179.3 72.1 187.5Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M125 60.6L166.1 138.1Q145.6 148.7 125 142.8T83.9 138.1Z' fill='%236f9ccb'/%3E%3Cpath d='M125 60.6L166.1 138.1Q150.5 129.9 137.3 108.7Q125 99.4 112.7 108.7Q99.5 129.9 83.9 138.1Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M125 23.0L153.2 88.8Q139.1 99.4 125 93.5T96.8 88.8Z' fill='%236f9ccb'/%3E%3Cpath d='M125 23.0L153.2 88.8Q142.5 80.6 133.5 63.8Q125 55.9 116.5 63.8Q107.5 80.6 96.8 88.8Z' fill='%23fff' opacity='.92'/%3E%3C/svg%3E") left 2vw bottom 34px/300px auto no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260'%3E%3Crect x='56.4' y='235.6' width='7.2' height='16.8' fill='%237a8fb0'/%3E%3Cpath d='M60 192.4L92.4 238.0Q76.2 243.4 60 240.4T27.6 238.0Z' fill='%23b0cdea'/%3E%3Cpath d='M60 192.4L92.4 238.0Q80.1 233.8 69.7 220.7Q60 215.2 50.3 220.7Q39.9 233.8 27.6 238.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M60 170.8L87.0 214.0Q73.5 219.4 60 216.4T33.0 214.0Z' fill='%23b0cdea'/%3E%3Cpath d='M60 170.8L87.0 214.0Q76.7 209.8 68.1 197.6Q60 192.4 51.9 197.6Q43.3 209.8 33.0 214.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M60 149.2L81.0 188.8Q70.5 194.2 60 191.2T39.0 188.8Z' fill='%23b0cdea'/%3E%3Cpath d='M60 149.2L81.0 188.8Q73.0 184.6 66.3 173.8Q60 169.0 53.7 173.8Q47.0 184.6 39.0 188.8Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M60 130.0L74.4 163.6Q67.2 169.0 60 166.0T45.6 163.6Z' fill='%23b0cdea'/%3E%3Cpath d='M60 130.0L74.4 163.6Q68.9 159.4 64.3 150.8Q60 146.8 55.7 150.8Q51.1 159.4 45.6 163.6Z' fill='%23fff' opacity='.92'/%3E%3Crect x='145.1' y='232.2' width='9.9' height='23.1' fill='%237a8fb0'/%3E%3Cpath d='M150 172.8L194.6 235.5Q172.3 242.9 150 238.8T105.4 235.5Z' fill='%238fb5dc'/%3E%3Cpath d='M150 172.8L194.6 235.5Q177.6 229.7 163.4 211.7Q150 204.2 136.6 211.7Q122.4 229.7 105.4 235.5Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M150 143.1L187.1 202.5Q168.6 209.9 150 205.8T112.9 202.5Z' fill='%238fb5dc'/%3E%3Cpath d='M150 143.1L187.1 202.5Q173.0 196.7 161.1 179.9Q150 172.8 138.9 179.9Q127.0 196.7 112.9 202.5Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M150 113.4L178.9 167.8Q164.4 175.3 150 171.2T121.1 167.8Z' fill='%238fb5dc'/%3E%3Cpath d='M150 113.4L178.9 167.8Q167.9 162.1 158.7 147.2Q150 140.6 141.3 147.2Q132.1 162.1 121.1 167.8Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M150 87.0L169.8 133.2Q159.9 140.6 150 136.5T130.2 133.2Z' fill='%238fb5dc'/%3E%3Cpath d='M150 87.0L169.8 133.2Q162.3 127.4 155.9 115.6Q150 110.1 144.1 115.6Q137.7 127.4 130.2 133.2Z' fill='%23fff' opacity='.92'/%3E%3Crect x='302.6' y='233.4' width='10.8' height='25.2' fill='%237a8fb0'/%3E%3Cpath d='M308 168.6L356.6 237.0Q332.3 245.1 308 240.6T259.4 237.0Z' fill='%238fb5dc'/%3E%3Cpath d='M308 168.6L356.6 237.0Q338.1 230.7 322.6 211.0Q308 202.8 293.4 211.0Q277.9 230.7 259.4 237.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M308 136.2L348.5 201.0Q328.2 209.1 308 204.6T267.5 201.0Z' fill='%238fb5dc'/%3E%3Cpath d='M308 136.2L348.5 201.0Q333.1 194.7 320.1 176.4Q308 168.6 295.9 176.4Q282.9 194.7 267.5 201.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M308 103.8L339.5 163.2Q323.8 171.3 308 166.8T276.5 163.2Z' fill='%238fb5dc'/%3E%3Cpath d='M308 103.8L339.5 163.2Q327.5 156.9 317.4 140.6Q308 133.5 298.6 140.6Q288.5 156.9 276.5 163.2Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M308 75.0L329.6 125.4Q318.8 133.5 308 129.0T286.4 125.4Z' fill='%238fb5dc'/%3E%3Cpath d='M308 75.0L329.6 125.4Q321.4 119.1 314.5 106.2Q308 100.2 301.5 106.2Q294.6 119.1 286.4 125.4Z' fill='%23fff' opacity='.92'/%3E%3Crect x='233.4' y='231.6' width='13.2' height='30.8' fill='%237a8fb0'/%3E%3Cpath d='M240 152.4L299.4 236.0Q269.7 245.9 240 240.4T180.6 236.0Z' fill='%236f9ccb'/%3E%3Cpath d='M240 152.4L299.4 236.0Q276.8 228.3 257.8 204.2Q240 194.2 222.2 204.2Q203.2 228.3 180.6 236.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M240 112.8L289.5 192.0Q264.8 201.9 240 196.4T190.5 192.0Z' fill='%236f9ccb'/%3E%3Cpath d='M240 112.8L289.5 192.0Q270.7 184.3 254.8 161.9Q240 152.4 225.2 161.9Q209.3 184.3 190.5 192.0Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M240 73.2L278.5 145.8Q259.2 155.7 240 150.2T201.5 145.8Z' fill='%236f9ccb'/%3E%3Cpath d='M240 73.2L278.5 145.8Q263.9 138.1 251.6 118.2Q240 109.5 228.4 118.2Q216.1 138.1 201.5 145.8Z' fill='%23fff' opacity='.92'/%3E%3Cpath d='M240 38.0L266.4 99.6Q253.2 109.5 240 104.0T213.6 99.6Z' fill='%236f9ccb'/%3E%3Cpath d='M240 38.0L266.4 99.6Q256.4 91.9 247.9 76.2Q240 68.8 232.1 76.2Q223.6 91.9 213.6 99.6Z' fill='%23fff' opacity='.92'/%3E%3C/svg%3E") right 2vw bottom 34px/300px auto no-repeat}
+.hero::after{height:190px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath d='M0 90C220 20 420 40 660 95S1160 130 1440 50V200H0Z' fill='%23dcebfa'/%3E%3Cpath d='M0 120C260 70 480 150 760 135S1220 70 1440 115V200H0Z' fill='%23edf5fd'/%3E%3Cpath d='M0 160C300 120 560 185 860 168S1260 135 1440 158V200H0Z' fill='%23fff'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;z-index:-1}
+
+/* Морозное стекло со снежной шапкой */
+.g{background:var(--cap) 0 -1px/240px 26px repeat-x,linear-gradient(145deg,rgba(255,255,255,.8),rgba(222,237,252,.62));border-color:rgba(255,255,255,.95);box-shadow:0 12px 34px rgba(48,96,160,.14),0 0 0 1px rgba(96,150,214,.16),inset 0 -14px 26px rgba(255,255,255,.6)}
+.tc,.ci{box-shadow:0 12px 34px rgba(48,96,160,.14),0 0 0 1px rgba(96,150,214,.16)}
+.nc.ta,.pc.ta,.tc.ta,.tc:focus-within,.ci:focus-visible,.ci:active{border-color:#fff;box-shadow:0 18px 44px rgba(48,96,160,.24),0 0 0 2px rgba(96,150,214,.35)}
+@media(hover:hover){.tc:hover,.ci:hover{border-color:#fff;box-shadow:0 18px 44px rgba(48,96,160,.24),0 0 0 2px rgba(96,150,214,.35)}}
+.mc.g{background:var(--cap) 0 -1px/240px 26px repeat-x,#f8fbff}
+.nm::after{content:'';position:absolute;inset:0 0 auto;height:26px;background:var(--cap) 0 -1px/240px 26px repeat-x}
+.sc2{padding-top:32px}.rule{padding-top:32px}.pc{padding-top:34px}.vc{padding-top:36px}.tc{padding-top:42px}
+.hf{background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(222,237,252,.75))}
+.ci{background:rgba(255,255,255,.8)}
+
+/* Шапка и меню */
+.ni{background:rgba(247,251,255,.68)}
+.nav.sc .ni{background:rgba(247,251,255,.9);box-shadow:0 10px 34px rgba(48,96,160,.18)}
+.ni::before{border-top-color:rgba(47,95,184,.35)}
+.lk .nav-admin{border-color:rgba(59,111,212,.3)}
+.lk a:hover,.lk a:focus-visible,.lk a:active{color:#1e4a9c;background:rgba(59,111,212,.11);border-color:rgba(59,111,212,.22)}
+
+/* Заголовки, кнопки и метки */
+.t1{text-shadow:0 2px 0 #fff,0 12px 36px rgba(48,96,160,.25)}
+.t2{background-image:linear-gradient(100deg,#1d6fd1,#3b82f6 30%,#6366f1 58%,#7c3aed 82%,#4f46e5)}
+.bd{background:rgba(255,255,255,.8);border-color:rgba(59,111,212,.22)}
+.holiday-ribbon{color:#9f1239;background:linear-gradient(100deg,#fff,#ffe9ec,#fff);border-color:rgba(225,29,72,.28);box-shadow:0 4px 16px rgba(159,18,57,.1)}
+.bp{background:linear-gradient(120deg,#1d5fc4,#4263e0 55%,#6d3be0);box-shadow:0 8px 24px rgba(48,96,200,.32)}
+.b2{color:#1e4a9c;background:rgba(255,255,255,.85);border-color:rgba(59,111,212,.32)}
+.b2:active,.tl:active,.ib:active,.mx:active{background:rgba(59,111,212,.18)}
+.tg,.tl,.cb,.ib{background:rgba(255,255,255,.65);border-color:rgba(59,111,212,.28)}
+.ch{color:#1e4a9c;background:rgba(59,111,212,.1);border-color:rgba(59,111,212,.22)}
+.ht{color:#fff;background:linear-gradient(120deg,#1d5fc4,#6d3be0)}
+.sp{color:#2450a8}
+.rule-n,.pi{background:rgba(255,255,255,.75);border-color:rgba(59,111,212,.25)}
+.ca{background:linear-gradient(135deg,#1d5fc4,#6d3be0)}
+.cg{background:radial-gradient(circle,rgba(125,180,240,.3),transparent 70%)}
+.mq{background:#fff;border-color:rgba(96,150,214,.2)}
+.mt span{color:rgba(47,95,184,.5)}
+footer{background:rgba(255,255,255,.8);border-color:rgba(96,150,214,.2)}
+
+/* Окна и админка */
+.mb{background:rgba(24,52,92,.42)}
+.mx{color:#1e4a9c;border-color:rgba(59,111,212,.3)}
+.to{color:#1e4a9c;border-color:rgba(59,111,212,.3)}
+.to.er{color:#b91c1c;border-color:rgba(220,38,38,.4)}
+.fl input,.fl textarea,.fl select{border-color:rgba(59,111,212,.28)}
+.fl input:focus,.fl textarea:focus{border-color:var(--v);box-shadow:0 0 0 3px rgba(59,111,212,.2)}
+.no:not(.er),.ar,.uz{background:rgba(59,111,212,.06);border-color:rgba(59,111,212,.22)}
+.at{border-color:rgba(59,111,212,.28)}
+.at.on{background:linear-gradient(120deg,#1d5fc4,#4263e0)}
+
+@media(max-width:860px){.ni{background:rgba(247,251,255,.94)}.nav.sc .ni{background:rgba(247,251,255,.97)}.lk{background:rgba(238,246,254,.98)}}
+@media(max-width:640px){.hero{padding-bottom:150px}.hero::before{height:150px;background-size:150px auto,150px auto;background-position:left -14px bottom 22px,right -14px bottom 22px}.hero::after{height:120px}
+.sc2{padding-top:30px}.rule{padding-top:32px}.pc{padding-top:32px}.vc{padding-top:36px}.tc{padding-top:38px}}
