@@ -72,3 +72,9 @@ footer{background:rgba(255,255,255,.8);border-color:rgba(96,150,214,.2)}
 @media(max-width:860px){.ni{background:rgba(247,251,255,.94)}.nav.sc .ni{background:rgba(247,251,255,.97)}.lk{background:rgba(238,246,254,.98)}}
 @media(max-width:640px){.hero{padding-bottom:150px}.hero::before{height:150px;background-size:150px auto,150px auto;background-position:left -14px bottom 22px,right -14px bottom 22px}.hero::after{height:120px}
 .sc2{padding-top:30px}.rule{padding-top:32px}.pc{padding-top:32px}.vc{padding-top:36px}.tc{padding-top:38px}}
+
+/* Переливающийся заголовок: цвета плавно бегут по буквам по кругу */
+.t1,.t2{background-image:linear-gradient(90deg,#1746b0,#0a84c6 18%,#4f5bea 36%,#8b35e8 54%,#c42fb8 72%,#5b45dd 88%,#1746b0);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 9s linear infinite}
+.t1{text-shadow:none;animation-delay:-3s}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.t1,.t2{animation:none}}
